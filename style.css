@@ -1,0 +1,7748 @@
+/* =========================================================
+   PAULA PETROLI — identidade visual e layout responsivo
+   Paleta: #FFFCFF / #50514F / #1F7A8C / #CBD4C2 / #C3B299
+   ========================================================= */
+
+/* Barra de progresso dinâmica de leitura no topo da página */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sage), #8ca09f, var(--deep));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(89, 113, 116, 0.45);
+}
+
+:root {
+  /* Variáveis centralizam as cores, fontes, medidas e arredondamentos do site. */
+  /* Armazena a cor branca da paleta para reutilização. */
+
+  --white: #fffcff;
+  /* Armazena a cor preta da paleta para reutilização. */
+
+  --black: #000000;
+  /* Armazena a cor verde-sálvia da paleta. */
+
+  --sage: #c5d3cf;
+  /* Armazena a cor escura principal da identidade visual. */
+
+  --deep: #50514f;
+  /* Armazena a cor clara de fundo usada em áreas de destaque. */
+
+  --paper: #f5f7f2;
+  /* Armazena a cor e a transparência usadas nas linhas e bordas. */
+
+  --line: rgba(80, 81, 79, .18);
+  --ash: #cbd4c2;
+  --khaki: #c3b299;
+  --green: #587174;
+  --green-dark: #42585a;
+  --cream: #fdfdf8;
+  --ink: #2d3b3a;
+  --serif: "Bodoni Moda", Georgia, serif;
+  --sans: "Montserrat", system-ui, sans-serif;
+
+  /* Armazena a família tipográfica usada nos títulos e destaques. */
+
+
+  --font-display: "Manrope", sans-serif;
+  /* Armazena a família tipográfica usada nos textos corridos. */
+
+  --font-body: "DM Sans", sans-serif;
+
+  /* Armazena o arredondamento padrão dos cantos. */
+
+
+  --radius: 28px;
+  /* Armazena a largura máxima do conteúdo centralizado. */
+
+  --max: 1240px;
+}
+
+* {
+  /* Remove margens padrão e faz dimensões incluírem bordas e espaçamentos internos. */
+  /* Define como largura e altura contabilizam conteúdo, preenchimento e borda. */
+
+  box-sizing: border-box;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 0;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 0;
+}
+
+html {
+  /* Faz as âncoras navegarem suavemente até suas seções. */
+  /* Define se a rolagem até âncoras é suave ou imediata. */
+
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  /* Define a base visual compartilhada por toda a página. */
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--white);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define a família tipográfica do texto. */
+
+  font-family: var(--font-body);
+  /* Ajusta a suavização de texto em navegadores WebKit. */
+
+  -webkit-font-smoothing: antialiased;
+}
+
+html.intro-pending body {
+  background: var(--green);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+html.intro-pending .site-shell {
+  visibility: hidden;
+}
+
+body.is-intro {
+  overflow: hidden;
+}
+
+a {
+  /* Links herdam a cor do contexto e não exibem sublinhado padrão. */
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: inherit;
+  /* Define a decoração do texto, como sublinhado. */
+
+  text-decoration: none;
+}
+
+img {
+  /* Imagens ocupam a largura disponível sem espaço de linha embaixo. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: block;
+  /* Define a largura do elemento. */
+
+  width: 100%;
+}
+
+button {
+  /* Botões usam a mesma tipografia do restante da interface. */
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: inherit;
+}
+
+.site-shell {
+  /* Impede que animações ou elementos largos criem rolagem horizontal. */
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+}
+
+.page-intro {
+  /* Cobre a tela durante a entrada animada da marca. */
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: fixed;
+  /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+  inset: 0;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 2000;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Alinha os itens da grade nos eixos horizontal e vertical. */
+
+  place-items: center;
+  background: var(--green);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  user-select: none;
+}
+
+.intro__svg {
+  width: min(86vw, 900px);
+  height: auto;
+  overflow: visible;
+}
+
+.intro__svg .piece,
+.intro__svg .letter {
+  fill: var(--cream);
+}
+
+.intro__svg .piece {
+  stroke: var(--cream);
+  stroke-width: 1.6;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 3;
+}
+
+.intro__svg #introName {
+  will-change: transform;
+}
+
+.intro__skip {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 2;
+  padding: 10px 16px;
+  border: 1px solid rgba(253, 253, 248, .4);
+  border-radius: 999px;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  font: 400 .7rem/1 var(--sans);
+  letter-spacing: .2em;
+  opacity: 0;
+  pointer-events: auto;
+  text-transform: uppercase;
+  visibility: hidden;
+}
+
+.intro__skip:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+.section-wrap {
+  /* Mantém o conteúdo centralizado e limita sua largura em telas grandes. */
+  /* Define a largura do elemento. */
+
+  width: min(var(--max), calc(100% - 9vw));
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+/* Distribui a marca e a navegação no cabeçalho desktop. */
+.header {
+  /* Define a largura do elemento. */
+
+  width: min(1380px, calc(100% - 7vw));
+  /* Define a altura do elemento. */
+
+  height: 120px;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: auto;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Define a borda inferior do elemento. */
+
+  border-bottom: 1px solid var(--line);
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 20;
+}
+
+.brand {
+  /* Alinha o símbolo e o nome da marca em um conjunto compacto. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: inline-flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 12px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 800 14px/1 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .09em;
+}
+
+.brand-mark {
+  position: absolute;
+  top: -48px;
+  left: -31px;
+  width: 160px;
+  max-width: none;
+  height: 160px;
+  object-fit: fill;
+}
+
+.brand span {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Define a direção em que os itens flexíveis são organizados. */
+
+  flex-direction: column;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 5px;
+}
+
+.brand b {
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 500;
+}
+
+.brand small {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 8px/1 var(--font-body);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .19em;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.brand .brand-lockup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-symbol-crop {
+  position: relative;
+  display: block;
+  flex: 0 0 98px;
+  width: 98px;
+  height: 42px;
+  overflow: hidden;
+}
+
+.brand .brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.brand-copy b {
+  color: inherit;
+  font: 600 14px/1 var(--font-display);
+  letter-spacing: .06em;
+}
+
+.brand .brand-lockup small {
+  font: 600 10px/1.2 var(--font-body);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.nav {
+  /* Exibe os links principais em uma linha no layout amplo. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: clamp(12px, 2vw, 32px);
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 600;
+}
+
+.nav a:not(.nav-cta) {
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: color .25s;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+.nav a:not(.nav-cta):hover,
+.text-link:hover {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.nav-cta {
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 13px 19px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 100px;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: background .25s, transform .25s;
+}
+
+.nav-cta:hover,
+.button-dark:hover {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+  /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+  transform: translateY(-2px);
+}
+
+.nav-cta span {
+  /* Define o espaço externo à esquerda do elemento. */
+
+  margin-left: 10px;
+}
+
+.menu-toggle {
+  /* O botão só aparece nas versões em que a navegação precisa ser recolhida. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: none;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 0;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: none;
+  /* Define a largura do elemento. */
+
+  width: 42px;
+  /* Define a altura do elemento. */
+
+  height: 42px;
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: pointer;
+}
+
+.menu-toggle span:not(.menu-arrow) {
+  /* Define a largura do elemento. */
+
+  width: 24px;
+  /* Define a altura do elemento. */
+
+  height: 2px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: block;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 6px auto;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: transform .25s;
+}
+
+.menu-arrow {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: none;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define o tamanho do texto. */
+
+  font-size: 22px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1;
+  /* Transição suave ao girar a seta indicadora. */
+
+  transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.header.is-scrolled .menu-toggle {
+  /* Mantém um atalho de menu fixo quando o cabeçalho sai da área visível. */
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: fixed;
+  /* Define a distância superior em relação à referência de posicionamento. */
+
+  top: 18px;
+  /* Define a distância direita em relação à referência de posicionamento. */
+
+  right: max(20px, calc((100vw - 1380px) / 2));
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1001;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Alinha os itens da grade nos eixos horizontal e vertical. */
+
+  place-items: center;
+  /* Define a largura do elemento. */
+
+  width: 56px;
+  /* Define a altura do elemento. */
+
+  height: 56px;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 0;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: 0 8px 26px rgba(1, 40, 42, .2);
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: background .25s, transform .3s, box-shadow .3s;
+}
+
+.header.is-scrolled .menu-toggle:hover {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+  /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+  transform: translateY(-2px);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: 0 12px 30px rgba(1, 40, 42, .25);
+}
+
+.header.is-scrolled .menu-toggle.active {
+  /* Mantém o botão em destaque enquanto a barra de navegação estiver aberta. */
+
+  background: var(--sage);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: 0 10px 28px rgba(1, 40, 42, .26);
+}
+
+.header.is-scrolled .menu-toggle.active .menu-arrow {
+  /* Gira a seta para a direita indicando recolhimento ao clicar novamente. */
+
+  transform: rotate(180deg);
+}
+
+.header.is-scrolled .menu-toggle span:not(.menu-arrow) {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: none;
+}
+
+.header.is-scrolled .menu-arrow {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.header.is-scrolled .nav {
+  /* Transforma a navegação em uma barra flutuante que surge da direita para a esquerda saindo da seta. */
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: fixed;
+  /* Alinha a barra na mesma altura do botão circular da seta. */
+
+  top: 18px;
+  /* Altura correspondente ao botão de 56px. */
+
+  height: 56px;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: auto;
+  /* Posiciona a barra imediatamente à esquerda do botão da seta com espaçamento refinado. */
+
+  right: calc(max(20px, calc((100vw - 1380px) / 2)) + 68px);
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1000;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Exibe os links em linha na barra flutuante horizontal. */
+
+  flex-direction: row;
+  /* Alinha os itens verticalmente ao centro da barra. */
+
+  align-items: center;
+  /* Define o espaçamento elegante entre os links. */
+
+  gap: clamp(14px, 1.8vw, 26px);
+  /* Ajusta a largura dinamicamente ao conteúdo. */
+
+  width: auto;
+  /* Garante limite seguro em telas intermediárias. */
+
+  max-width: calc(100vw - 120px);
+  /* Define o espaço interno da barra flutuante. */
+
+  padding: 0 8px 0 24px;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid var(--line);
+  /* Formato de pílula arredondada perfeitamente integrado ao design. */
+
+  border-radius: 999px;
+  /* Fundo branco translúcido com efeito de desfoque sofisticado. */
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  /* Aplica sombra flutuante elegante ao redor da barra. */
+
+  box-shadow: 0 14px 36px rgba(1, 40, 42, .13);
+  /* Evita quebra de linha dos itens da barra. */
+
+  white-space: nowrap;
+  /* Inicia oculta e encolhida em direção à seta à direita. */
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Ponto de origem na direita para abrir da direita para a esquerda. */
+
+  transform-origin: right center;
+  transform: translateX(36px) scaleX(0.75);
+  /* Transição suave e orgânica. */
+
+  transition: opacity .28s ease, transform .35s cubic-bezier(0.16, 1, 0.3, 1), visibility .35s;
+}
+
+.header.is-scrolled .nav.open {
+  /* Define o nível de opacidade do elemento. */
+
+  opacity: 1;
+  /* Controla a visibilidade sem remover o elemento do layout. */
+
+  visibility: visible;
+  pointer-events: auto;
+  /* Desliza e expande completamente para a esquerda. */
+
+  transform: translateX(0) scaleX(1);
+}
+
+.header.is-scrolled .nav a:not(.nav-cta) {
+  /* Define o espaço interno entre o conteúdo e as bordas do link. */
+
+  padding: 8px 0;
+  /* Define a cor do texto do link. */
+
+  color: var(--deep);
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a espessura da fonte. */
+
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  /* Transição na cor ao passar o mouse. */
+
+  transition: color .2s ease;
+}
+
+.header.is-scrolled .nav a:not(.nav-cta):hover {
+  /* Destaca a cor do link ao passar o cursor. */
+
+  color: var(--sage);
+}
+
+.header.is-scrolled .nav .nav-cta {
+  /* Botão de ação integrado na extremidade direita da barra flutuante. */
+
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--deep);
+  color: var(--white);
+  line-height: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.header.is-scrolled .nav .nav-cta:hover {
+  background: var(--sage);
+  transform: translateY(-1px);
+}
+
+/* HERO */
+
+/* Organiza a primeira dobra em texto e imagem lado a lado. */
+.hero {
+  /* Define a menor altura permitida para o elemento. */
+
+  min-height: 680px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: 1.04fr .96fr;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 4vw;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 70px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 95px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+}
+
+.hero-copy {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 2;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 18px;
+}
+
+.eyebrow {
+  /* Estilo compartilhado dos pequenos rótulos que introduzem as seções. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 11px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .2em;
+}
+
+.eyebrow-line {
+  /* Define a largura do elemento. */
+
+  width: 28px;
+  /* Define a altura do elemento. */
+
+  height: 1px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: inline-block;
+}
+
+.hero-title {
+  /* Título principal com escala fluida entre tamanhos de tela. */
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 670px;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 27px 0 25px;
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(46px, 6vw, 82px)/.99 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.065em;
+}
+
+.hero-title em,
+.services-heading h2 em,
+.approach-grid h2 em {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o estilo tipográfico, como normal ou itálico. */
+
+  font-style: normal;
+}
+
+.hero-description {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 480px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #526668;
+  /* Define o tamanho do texto. */
+
+  font-size: 20px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.75;
+}
+
+.hero-actions {
+  /* Agrupa a ação principal e o link secundário. */
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 28px;
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 34px;
+}
+
+.button {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: inline-flex;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: center;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 24px;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 16px 23px;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 100px;
+  /* Define o tamanho do texto. */
+
+  font-size: 12px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: .25s ease;
+}
+
+.button-dark {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+}
+
+.button span {
+  /* Define o tamanho do texto. */
+
+  font-size: 16px;
+}
+
+.text-link {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: inline-flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 12px;
+  /* Define o tamanho do texto. */
+
+  font-size: 12px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: color .2s;
+}
+
+.hero-note {
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 66px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 10px;
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .03em;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.note-dot {
+  /* Define a largura do elemento. */
+
+  width: 7px;
+  /* Define a altura do elemento. */
+
+  height: 7px;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+}
+
+/* HERO IMAGE */
+
+/* Posiciona fotografia, selo, legenda e elemento orbital da composição principal. */
+.hero-visual {
+  /* Define a altura do elemento. */
+
+  height: 520px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+}
+
+.hero-photo {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+  inset: 0 30px 24px 32px;
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 220px 220px 22px 22px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+}
+
+.hero-photo::after {
+  /* Define o conteúdo gerado por um pseudo-elemento. */
+
+  content: "";
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+  inset: 0;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(1,40,42,.38)
+  );
+}
+
+.hero-photo img {
+  /* Define a altura do elemento. */
+
+  height: 100%;
+  /* Define como a imagem é ajustada dentro de suas dimensões. */
+
+  object-fit: cover;
+  /* Aplica efeitos visuais como saturação ou desfoque. */
+
+  filter: saturate(.72);
+}
+
+.hero-stamp {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a largura do elemento. */
+
+  width: 172px;
+  /* Define a altura do elemento. */
+
+  height: 172px;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define a distância direita em relação à referência de posicionamento. */
+
+  right: -5px;
+  /* Define a distância superior em relação à referência de posicionamento. */
+
+  top: 45px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Define a direção em que os itens flexíveis são organizados. */
+
+  flex-direction: column;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 8px;
+  /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+  transform: rotate(8deg);
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 2;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 7px solid var(--white);
+}
+
+.hero-stamp span {
+  /* Define o tamanho do texto. */
+
+  font-size: 8px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .2em;
+}
+
+.hero-stamp strong {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 800 20px var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .04em;
+}
+
+.hero-caption {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: 0;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: 32px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 12px;
+  /* Define o tamanho do texto. */
+
+  font-size: 9px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .16em;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.hero-caption i {
+  /* Define a largura do elemento. */
+
+  width: 58px;
+  /* Define a altura do elemento. */
+
+  height: 1px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+}
+
+.hero-orbit {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a largura do elemento. */
+
+  width: 90px;
+  /* Define a altura do elemento. */
+
+  height: 90px;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid rgba(89,113,116,.45);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: -18px;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: 60px;
+}
+
+.hero-bottom-label {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: 28px;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: 0;
+  /* Define o tamanho do texto. */
+
+  font-size: 8px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .2em;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.hero-bottom-label span {
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 0 9px;
+}
+
+/* INTRO */
+
+/* Faixa escura que apresenta a ideia central do trabalho. */
+.intro-band {
+  /* Transição em degradê cinematográfico do preto inicial para o tom assinatura. */
+
+  background: linear-gradient(180deg, #050808 0%, #011d1f 45%, #01282a 100%);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 110px 0 118px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.intro-inner {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: 1fr;
+  /* Define o espaço entre colunas de uma grade ou flexbox. */
+
+  column-gap: 7vw;
+  /* Define o espaço entre linhas de uma grade ou flexbox. */
+
+  row-gap: 22px;
+}
+
+.eyebrow-light {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #b4c4c2;
+}
+
+.intro-inner .eyebrow {
+  /* Define em quais colunas da grade o item será posicionado. */
+
+  grid-column: 1;
+  /* Define em quais linhas da grade o item será posicionado. */
+
+  grid-row: 1;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 12px;
+}
+
+.intro-inner h2 {
+  /* Define em quais colunas da grade o item será posicionado. */
+
+  grid-column: 1 / -1;
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(35px, 4.4vw, 58px)/1.12 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.05em;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: none;
+}
+
+.intro-inner h2 span {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #a9c0bd;
+}
+
+.intro-inner > p:last-child {
+  /* Define em quais colunas da grade o item será posicionado. */
+
+  grid-column: 1 / -1;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #c0cecc;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 50%;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.75;
+  /* Define o tamanho do texto. */
+
+  font-size: 14px;
+}
+
+/* SOBRE */
+
+/* Apresentação profissional com imagem e texto em colunas. */
+.about {
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 115px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 120px;
+}
+
+.section-heading {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define a borda inferior do elemento. */
+
+  border-bottom: 1px solid var(--line);
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 17px;
+}
+
+.section-index {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #91a4a4;
+  /* Define o tamanho do texto. */
+
+  font-size: 9px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .15em;
+}
+
+.about-grid {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: .9fr 1.1fr;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 10vw;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 65px;
+}
+
+.about-image {
+  /* Define a altura do elemento. */
+
+  height: 530px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 0 25px 25px 0;
+}
+
+.about-image::before {
+  /* Define o conteúdo gerado por um pseudo-elemento. */
+
+  content: "";
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+  inset: 25px 0 0 25px;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid var(--sage);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: var(--radius);
+}
+
+.about-image img {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a altura do elemento. */
+
+  height: 100%;
+  /* Define como a imagem é ajustada dentro de suas dimensões. */
+
+  object-fit: cover;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: var(--radius);
+  /* Aplica efeitos visuais como saturação ou desfoque. */
+
+  filter: saturate(1.02) contrast(1.04);
+  image-rendering: auto;
+}
+
+.image-tag {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: -15px;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: 55px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--white);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 14px 18px;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 100px;
+  /* Define o tamanho do texto. */
+
+  font-size: 8px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .13em;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+}
+
+.image-tag span {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 0 4px;
+}
+
+.about-copy h2 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(36px, 4vw, 54px)/1.08 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.055em;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 550px;
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 24px;
+}
+
+.about-copy p {
+  /* Define o tamanho do texto. */
+
+  font-size: 14px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.85;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #607173;
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 16px;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 550px;
+}
+
+.about-copy .lead {
+  /* Define o tamanho do texto. */
+
+  font-size: 17px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.6;
+}
+
+.text-link-dark {
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 16px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+}
+
+/* SERVIÇOS */
+
+/* Lista as frentes de atuação em linhas que se adaptam a hover e telas menores. */
+.services {
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 15px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 120px;
+}
+
+.services-heading {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: end;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 50px;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 55px 0 45px;
+}
+
+.services-heading h2 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(40px, 5vw, 66px)/1.04 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.06em;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 650px;
+}
+
+.services-heading > p {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 300px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #657779;
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.7;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 5px;
+}
+
+.service-list {
+  /* Define a borda superior do elemento. */
+
+  border-top: 1px solid var(--line);
+}
+
+.service-card {
+  /* Define a menor altura permitida para o elemento. */
+
+  min-height: 160px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: 55px 65px 1fr 30px;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 24px;
+  /* Define a borda inferior do elemento. */
+
+  border-bottom: 1px solid var(--line);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 28px 15px;
+  /* Posicionamento relativo e profundidade 3D para animações avançadas. */
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  transform-style: preserve-3d;
+  will-change: transform, background, box-shadow;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: background .35s ease, padding .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.service-card::before {
+  /* Holofote de luz interativo que segue a posição do ponteiro/digital. */
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(89, 113, 116, 0.1), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  border-radius: inherit;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card:hover {
+  /* Fundo refinado com elevação de sombra flutuante ao interagir. */
+
+  background: rgba(244, 246, 245, 0.9);
+  box-shadow: 0 16px 36px rgba(1, 40, 42, 0.07);
+  border-bottom-color: rgba(1, 40, 42, 0.08);
+  /* Define o espaço interno à esquerda do conteúdo. */
+
+  padding-left: 28px;
+  /* Define o espaço interno à direita do conteúdo. */
+
+  padding-right: 28px;
+}
+
+.service-number {
+  /* Substitui o alinhamento transversal apenas neste item. */
+
+  align-self: start;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 8px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #8ca09f;
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .1em;
+}
+
+.service-icon {
+  /* Define a largura do elemento. */
+
+  width: 54px;
+  /* Define a altura do elemento. */
+
+  height: 54px;
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Alinha os itens da grade nos eixos horizontal e vertical. */
+
+  place-items: center;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: #eaf0ef;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o tamanho do texto. */
+
+  font-size: 24px;
+  will-change: transform;
+  transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+.service-card:hover .service-icon {
+  background: var(--deep);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(1, 40, 42, 0.2);
+}
+
+.service-content h3 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 700 21px var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.03em;
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 8px;
+}
+
+.service-content p {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 620px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #657779;
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.6;
+}
+
+.service-detail {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: block;
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 13px;
+  /* Define o tamanho do texto. */
+
+  font-size: 8px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .16em;
+}
+
+.service-arrow {
+  /* Define o tamanho do texto. */
+
+  font-size: 20px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+}
+
+.service-footnote {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #879696;
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.6;
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 18px;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 800px;
+}
+
+/* EXPERIÊNCIAS */
+
+/* Estilos do carrossel horizontal de temas e dos seus controles. */
+.experiences {
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 10px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 125px;
+}
+
+.experiences-heading {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: end;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 48px;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 48px 0 34px;
+}
+
+.experiences-heading h2 {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 680px;
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(38px, 5vw, 64px)/1.04 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.06em;
+}
+
+.experiences-heading h2 em {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o estilo tipográfico, como normal ou itálico. */
+
+  font-style: normal;
+}
+
+.experiences-heading > p {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 330px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 5px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #657779;
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.7;
+}
+
+.carousel-toolbar,
+.carousel-controls {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+}
+
+.carousel-toolbar {
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 17px;
+}
+
+.carousel-hint,
+.carousel-count {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .12em;
+  /* Define a transformação visual entre maiúsculas e minúsculas. */
+
+  text-transform: uppercase;
+}
+
+.carousel-hint span {
+  /* Define o espaço externo à esquerda do elemento. */
+
+  margin-left: 8px;
+  /* Define o tamanho do texto. */
+
+  font-size: 14px;
+}
+
+.carousel-controls {
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 10px;
+}
+
+.carousel-count {
+  /* Define o espaço externo à direita do elemento. */
+
+  margin-right: 10px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #8ca09f;
+}
+
+.carousel-count b {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+}
+
+.carousel-button {
+  /* Define a largura do elemento. */
+
+  width: 42px;
+  /* Define a altura do elemento. */
+
+  height: 42px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Alinha os itens da grade nos eixos horizontal e vertical. */
+
+  place-items: center;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid var(--line);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: transparent;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: pointer;
+  /* Define o tamanho do texto. */
+
+  font-size: 18px;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: color .25s, background .25s, border-color .25s;
+}
+
+.carousel-button:not(:disabled):hover {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Define a cor das bordas do elemento. */
+
+  border-color: var(--deep);
+}
+
+.carousel-button:disabled {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #aab6b5;
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: default;
+}
+
+.carousel-viewport {
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Define quais gestos de toque o navegador trata na área. */
+
+  touch-action: pan-y;
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: grab;
+  /* Define o contorno externo usado para destaque ou foco. */
+
+  outline: none;
+}
+
+.carousel-viewport:focus-visible {
+  /* Define o contorno externo usado para destaque ou foco. */
+
+  outline: 2px solid var(--sage);
+  /* Define a distância do contorno em relação ao elemento. */
+
+  outline-offset: 5px;
+}
+
+.carousel-viewport.is-dragging {
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: grabbing;
+}
+
+.carousel-track {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: stretch;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 30px;
+  /* Define a largura do elemento. */
+
+  width: max-content;
+  /* Informa ao navegador qual propriedade pode mudar para otimizar a renderização. */
+
+  will-change: transform;
+}
+
+.experience-card {
+  /* Define crescimento, redução e tamanho-base do item flexível. */
+
+  flex: 0 0 min(43vw, 535px);
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--paper);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 12px;
+  /* Define se elementos filhos mantêm transformações em 3D. */
+
+  transform-style: preserve-3d;
+  /* Define o ponto em torno do qual ocorre uma transformação. */
+
+  transform-origin: center center;
+  /* Informa ao navegador qual propriedade pode mudar para otimizar a renderização. */
+
+  will-change: transform, opacity, box-shadow;
+  box-shadow: 0 8px 24px rgba(1, 40, 42, 0.05);
+  transition: box-shadow .4s cubic-bezier(0.16, 1, 0.3, 1), transform .4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience-card.is-active {
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 2;
+  box-shadow: 0 22px 50px rgba(1, 40, 42, 0.16);
+}
+
+.experience-card:not(.is-active) {
+  /* Define o nível de opacidade do elemento. */
+
+  opacity: .74;
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.carousel-viewport.is-dragging .experience-card {
+  transition: none;
+}
+
+.experience-image {
+  /* Mantém a proporção entre largura e altura do elemento. */
+
+  aspect-ratio: 1.48;
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: #d5dfdc;
+}
+
+.experience-image::after {
+  /* Define o conteúdo gerado por um pseudo-elemento. */
+
+  content: "";
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+  inset: 45% 0 0;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: linear-gradient(transparent, rgba(1, 40, 42, .34));
+  /* Define se o elemento pode receber eventos do ponteiro. */
+
+  pointer-events: none;
+}
+
+.experience-image img {
+  /* Define a altura do elemento. */
+
+  height: 100%;
+  /* Define como a imagem é ajustada dentro de suas dimensões. */
+
+  object-fit: cover;
+  /* Aplica efeitos visuais como saturação ou desfoque. */
+
+  filter: saturate(.78);
+  /* Define se o elemento pode receber eventos do ponteiro. */
+
+  pointer-events: none;
+  /* Informa ao navegador qual propriedade pode mudar para otimizar a renderização. */
+
+  will-change: transform;
+}
+
+.experience-number {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1;
+  /* Define a distância esquerda em relação à referência de posicionamento. */
+
+  left: 18px;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: 17px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 12px var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .12em;
+}
+
+.experience-copy {
+  /* Define a menor altura permitida para o elemento. */
+
+  min-height: 190px;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 22px 24px 25px;
+}
+
+.experience-topic {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o tamanho do texto. */
+
+  font-size: 8px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .17em;
+}
+
+.experience-copy h3 {
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 11px 0 8px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 700 22px/1.2 var(--font-display);
+}
+
+.experience-copy p {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 420px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #657779;
+  /* Define o tamanho do texto. */
+
+  font-size: 12px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.65;
+}
+
+.carousel-progress {
+  /* Define a altura do elemento. */
+
+  height: 2px;
+  /* Define o espaço externo acima do elemento. */
+
+  margin-top: 24px;
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: #e7eceb;
+}
+
+.carousel-progress span {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: block;
+  /* Define a largura do elemento. */
+
+  width: 100%;
+  /* Define a altura do elemento. */
+
+  height: 100%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+  /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+  transform: scaleX(0);
+  /* Define o ponto em torno do qual ocorre uma transformação. */
+
+  transform-origin: left center;
+}
+
+/* FRASE DE DESTAQUE */
+
+/* Dá destaque visual à citação e posiciona seu texto sobre o fundo colorido. */
+.quote-section {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--sage);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 110px 0 95px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+}
+
+.quote-shape {
+  /* Forma orgânica iluminada em movimento flutuante de fundo. */
+
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+  left: -140px;
+  bottom: -120px;
+  pointer-events: none;
+  filter: blur(45px);
+  z-index: 0;
+  will-change: transform;
+}
+
+.quote-section::after {
+  /* Define o conteúdo gerado por um pseudo-elemento. */
+
+  content: "";
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a largura do elemento. */
+
+  width: 560px;
+  /* Define a altura do elemento. */
+
+  height: 560px;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid rgba(255,255,255,.15);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a distância direita em relação à referência de posicionamento. */
+
+  right: -160px;
+  /* Define a distância superior em relação à referência de posicionamento. */
+
+  top: -180px;
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow:
+    0 0 0 55px rgba(255,255,255,.035),
+    0 0 0 110px rgba(255,255,255,.025);
+}
+
+.quote-inner {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1;
+}
+
+.quote-inner h2 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(44px, 7vw, 88px)/1.02 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.065em;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 38px 0 55px;
+}
+
+.quote-inner h2 em {
+  /* Define o estilo tipográfico, como normal ou itálico. */
+
+  font-style: normal;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #d4e0de;
+}
+
+.quote-bottom {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: end;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 30px;
+  /* Define a borda superior do elemento. */
+
+  border-top: 1px solid rgba(255,255,255,.35);
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 20px;
+}
+
+.quote-bottom p {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 540px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #e2e9e8;
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.75;
+}
+
+.quote-bottom span {
+  /* Define o tamanho do texto. */
+
+  font-size: 9px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .2em;
+}
+
+/* ABORDAGEM */
+
+/* Apresenta etapas em um carrossel vertical com cartões adjacentes parcialmente visíveis. */
+.approach {
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 110px;
+  /* Define o espaço interno abaixo do conteúdo. */
+
+  padding-bottom: 125px;
+}
+
+.approach-grid {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: 1fr .9fr;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 10vw;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 60px;
+}
+
+.approach-grid > h2 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(42px, 5vw, 68px)/1.05 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.06em;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 520px;
+}
+
+.approach-carousel {
+  /* Define a menor largura permitida para o elemento. */
+
+  min-width: 0;
+}
+
+.approach-carousel-toolbar,
+.approach-step-controls {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+}
+
+.approach-carousel-toolbar {
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 14px;
+}
+
+.approach-step-count {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #8ca09f;
+  /* Define o tamanho do texto. */
+
+  font-size: 9px;
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .14em;
+}
+
+.approach-step-count b {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+}
+
+.approach-step-controls {
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 8px;
+}
+
+.approach-step-button {
+  /* Define a largura do elemento. */
+
+  width: 40px;
+  /* Define a altura do elemento. */
+
+  height: 40px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Alinha os itens da grade nos eixos horizontal e vertical. */
+
+  place-items: center;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid var(--line);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 50%;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: transparent;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: pointer;
+  /* Define o tamanho do texto. */
+
+  font-size: 18px;
+  /* Define as propriedades e o tempo usados em transições suaves. */
+
+  transition: color .25s, background .25s, border-color .25s;
+}
+
+.approach-step-button:hover {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--deep);
+  /* Define a cor das bordas do elemento. */
+
+  border-color: var(--deep);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+}
+
+.approach-viewport {
+  /* Define quanto dos cartões vizinhos fica visível no carrossel vertical. */
+
+  --approach-peek: 80px;
+  /* Define a altura do elemento. */
+
+  height: calc(236px + var(--approach-peek) + var(--approach-peek));
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+  /* Define quais gestos de toque o navegador trata na área. */
+
+  touch-action: pan-x;
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: grab;
+  /* Define o contorno externo usado para destaque ou foco. */
+
+  outline: none;
+}
+
+.approach-viewport:focus-visible {
+  /* Define o contorno externo usado para destaque ou foco. */
+
+  outline: 2px solid var(--sage);
+  /* Define a distância do contorno em relação ao elemento. */
+
+  outline-offset: 5px;
+}
+
+.approach-viewport.is-dragging {
+  /* Define o formato do ponteiro sobre o elemento. */
+
+  cursor: grabbing;
+}
+
+.approach-steps {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Define a direção em que os itens flexíveis são organizados. */
+
+  flex-direction: column;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 14px;
+  /* Define a largura do elemento. */
+
+  width: 100%;
+  /* Informa ao navegador qual propriedade pode mudar para otimizar a renderização. */
+
+  will-change: transform;
+}
+
+.approach-steps article {
+  /* Define crescimento, redução e tamanho-base do item flexível. */
+
+  flex: 0 0 236px;
+  /* Define a altura do elemento. */
+
+  height: 236px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: grid;
+  /* Define a quantidade e as larguras das colunas da grade. */
+
+  grid-template-columns: 42px minmax(0, 1fr);
+  /* Alinha as linhas de conteúdo no eixo transversal do contêiner. */
+
+  align-content: center;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 20px;
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 30px;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 0;
+  /* Define a espessura, o estilo e a cor das bordas. */
+
+  border: 1px solid var(--line);
+  /* Define a borda esquerda do elemento. */
+
+  border-left: 3px solid var(--sage);
+  /* Arredonda os cantos do elemento. */
+
+  border-radius: 8px;
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--paper);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: 0 12px 28px rgba(1, 40, 42, .08);
+  /* Define se elementos filhos mantêm transformações em 3D. */
+
+  transform-style: preserve-3d;
+  /* Controla se o verso aparece quando o elemento é rotacionado. */
+
+  backface-visibility: hidden;
+}
+
+.approach-steps article:not(.is-active) {
+  /* Define o nível de opacidade do elemento. */
+
+  opacity: .38;
+  /* Aplica efeitos visuais como saturação ou desfoque. */
+
+  filter: blur(2px);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: none;
+}
+
+.approach-steps article.is-active {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--white);
+  /* Aplica uma sombra ao redor do elemento. */
+
+  box-shadow: 0 18px 38px rgba(1, 40, 42, .13);
+}
+
+.approach-steps article > span {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--sage);
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define o espaço interno acima do conteúdo. */
+
+  padding-top: 4px;
+}
+
+.approach-steps h3 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 700 18px var(--font-display);
+  /* Define o espaço externo abaixo do elemento. */
+
+  margin-bottom: 7px;
+}
+
+.approach-steps p {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #6d7e80;
+  /* Define o tamanho do texto. */
+
+  font-size: 13px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.7;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 430px;
+}
+
+/* CONTATO */
+
+/* Faixa final com convite de contato e marca d'água decorativa. */
+.contact {
+  /* Degradê que conduz ao preto no encerramento da página. */
+
+  background: linear-gradient(180deg, #01282a 0%, #050808 100%);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--white);
+  /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+  padding: 115px 0 125px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define como o conteúdo que excede a caixa do elemento é tratado. */
+
+  overflow: hidden;
+}
+
+.contact-inner {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: end;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 60px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+}
+
+.contact-inner > div:first-child {
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 730px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1;
+}
+
+.contact h2 {
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 600 clamp(42px, 5.6vw, 72px)/1.04 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.06em;
+  /* Define o espaço externo ao redor do elemento. */
+
+  margin: 30px 0 20px;
+}
+
+.contact h2 em {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #a8bfbc;
+  /* Define o estilo tipográfico, como normal ou itálico. */
+
+  font-style: normal;
+}
+
+.contact-inner > div:first-child > p:last-child {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #c0cecc;
+  /* Limita a largura máxima do elemento. */
+
+  max-width: 540px;
+  /* Define o tamanho do texto. */
+
+  font-size: 14px;
+  /* Define a altura de cada linha de texto. */
+
+  line-height: 1.7;
+}
+
+.contact-actions {
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Define a direção em que os itens flexíveis são organizados. */
+
+  flex-direction: column;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: flex-start;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 13px;
+  /* Define a menor largura permitida para o elemento. */
+
+  min-width: 205px;
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: relative;
+  /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+  z-index: 1;
+}
+
+.button-light {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: var(--white);
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: var(--deep);
+}
+
+.button-light:hover {
+  /* Define a cor ou camada de fundo do elemento. */
+
+  background: #dce6e4;
+  /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+  transform: translateY(-2px);
+}
+
+.contact-handle {
+  /* Define o tamanho do texto. */
+
+  font-size: 10px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #a8bfbc;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .12em;
+  /* Define o espaço interno à esquerda do conteúdo. */
+
+  padding-left: 15px;
+}
+
+.contact-watermark {
+  /* Define o método de posicionamento do elemento na página. */
+
+  position: absolute;
+  /* Define a distância direita em relação à referência de posicionamento. */
+
+  right: -35px;
+  /* Define a distância inferior em relação à referência de posicionamento. */
+
+  bottom: -100px;
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: rgba(255,255,255,.045);
+  /* Define em conjunto estilo, peso, tamanho, altura de linha e família tipográfica. */
+
+  font: 800 300px/.8 var(--font-display);
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: -.12em;
+}
+
+/* RODAPÉ */
+
+/* Alinha as informações institucionais e o link de retorno ao topo. */
+.footer {
+  /* Define a menor altura permitida para o elemento. */
+
+  min-height: 105px;
+  /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+  display: flex;
+  /* Alinha os itens no eixo transversal do contêiner. */
+
+  align-items: center;
+  /* Distribui os itens ao longo do eixo principal do contêiner. */
+
+  justify-content: space-between;
+  /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+  gap: 20px;
+}
+
+.brand-footer .brand-symbol-crop {
+  flex-basis: 98px;
+}
+
+.brand-footer {
+  /* Define o tamanho do texto. */
+
+  font-size: 12px;
+}
+
+.footer-copy,
+.footer-top {
+  /* Define a cor do texto e dos elementos que usam a cor atual. */
+
+  color: #7e9091;
+  /* Define o tamanho do texto. */
+
+  font-size: 9px;
+  /* Define o espaço entre os caracteres do texto. */
+
+  letter-spacing: .08em;
+}
+
+.footer-top {
+  /* Define a espessura dos caracteres. */
+
+  font-weight: 700;
+}
+
+/* TABLETS */
+
+/* Ajusta proporções e empilhamento para larguras intermediárias. */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    position: relative;
+    z-index: 22;
+  }
+
+  .nav {
+    position: absolute;
+    top: 110px;
+    right: 0;
+    display: flex;
+    width: min(360px, calc(100vw - 40px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 252, 255, .98);
+    color: var(--deep);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .25s, visibility .25s, transform .25s;
+  }
+
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .hero-stage .nav {
+    border-color: rgba(203, 212, 194, .16);
+    background: rgba(12, 20, 21, .98);
+    color: var(--white);
+  }
+
+  .nav a {
+    padding: 15px;
+  }
+
+  .menu-toggle.active span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .nav .nav-cta {
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  .hero {
+    /* Define a menor altura permitida para o elemento. */
+
+    min-height: 600px;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 2vw;
+  }
+
+  .hero-visual {
+    /* Define a altura do elemento. */
+
+    height: 440px;
+  }
+
+  .hero-stamp {
+    /* Define a largura do elemento. */
+
+    width: 135px;
+    /* Define a altura do elemento. */
+
+    height: 135px;
+    /* Define a distância direita em relação à referência de posicionamento. */
+
+    right: -12px;
+  }
+
+  .hero-stamp strong {
+    /* Define o tamanho do texto. */
+
+    font-size: 16px;
+  }
+
+  .about-grid {
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 6vw;
+  }
+
+  .experience-card {
+    /* Define o tamanho inicial de um item no flexbox. */
+
+    flex-basis: 58vw;
+  }
+
+  .about-image {
+    /* Define a altura do elemento. */
+
+    height: 460px;
+  }
+
+  .service-card {
+    /* Define a quantidade e as larguras das colunas da grade. */
+
+    grid-template-columns: 35px 55px 1fr 20px;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 15px;
+  }
+
+  .contact-inner {
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: start;
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+  }
+
+  .contact-actions {
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: row;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: center;
+  }
+}
+
+/* CELULARES */
+
+/* Reorganiza navegação, seções, carrosséis e tipografia para telas estreitas. */
+@media (max-width: 680px) {
+
+  .section-wrap {
+    /* Define a largura do elemento. */
+
+    width: calc(100% - 40px);
+  }
+
+  .header {
+    /* Define a largura do elemento. */
+
+    width: calc(100% - 40px);
+    /* Define a altura do elemento. */
+
+    height: 100px;
+  }
+
+  .brand .brand-symbol-crop {
+    flex-basis: 72px;
+    width: 72px;
+    height: 30px;
+  }
+
+  .brand .brand-mark {
+    top: -36px;
+    left: -24px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .brand .brand-lockup {
+    gap: 8px;
+  }
+
+  .brand-copy b {
+    font-size: 11px;
+  }
+
+  .brand .brand-copy small {
+    font-size: 7px;
+    letter-spacing: .07em;
+  }
+
+  .menu-toggle {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: block;
+    /* Define o método de posicionamento do elemento na página. */
+
+    position: relative;
+    /* Define a ordem de sobreposição do elemento em relação aos demais. */
+
+    z-index: 22;
+  }
+
+  .nav {
+    /* Define o método de posicionamento do elemento na página. */
+
+    position: absolute;
+    /* Define a distância superior em relação à referência de posicionamento. */
+
+    top: 90px;
+    /* Define a distância esquerda em relação à referência de posicionamento. */
+
+    left: 0;
+    /* Define a distância direita em relação à referência de posicionamento. */
+
+    right: 0;
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: flex;
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: stretch;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 0;
+    /* Define a cor ou camada de fundo do elemento. */
+
+    background: var(--white);
+    /* Define a espessura, o estilo e a cor das bordas. */
+
+    border: 1px solid var(--line);
+    /* Arredonda os cantos do elemento. */
+
+    border-radius: 18px;
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 10px;
+    /* Define o nível de opacidade do elemento. */
+
+    opacity: 0;
+    /* Controla a visibilidade sem remover o elemento do layout. */
+
+    visibility: hidden;
+    /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+    transform: translateY(-8px);
+    /* Define as propriedades e o tempo usados em transições suaves. */
+
+    transition: .25s;
+  }
+
+  .nav.open {
+    /* Define o nível de opacidade do elemento. */
+
+    opacity: 1;
+    /* Controla a visibilidade sem remover o elemento do layout. */
+
+    visibility: visible;
+    /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+    transform: translateY(0);
+  }
+
+  .nav a {
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 15px;
+  }
+
+  .nav .nav-cta {
+    /* Define o alinhamento horizontal do texto. */
+
+    text-align: center;
+    /* Define o espaço externo acima do elemento. */
+
+    margin-top: 5px;
+  }
+
+  .menu-toggle.active span:first-child {
+    /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:last-child {
+    /* Aplica translação, escala, rotação ou outras transformações visuais. */
+
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .header.is-scrolled .menu-toggle {
+    /* Define a distância superior em relação à referência de posicionamento. */
+
+    top: 14px;
+    /* Define a distância direita em relação à referência de posicionamento. */
+
+    right: 16px;
+    /* Define a largura do elemento. */
+
+    width: 52px;
+    /* Define a altura do elemento. */
+
+    height: 52px;
+  }
+
+  .header.is-scrolled .nav {
+    /* Barra flutuante mobile alinhada à seta. */
+
+    top: 14px;
+    height: 52px;
+    right: 74px;
+    max-width: calc(100vw - 88px);
+    flex-direction: row;
+    align-items: center;
+    padding: 0 6px 0 16px;
+    gap: 12px;
+    border-radius: 999px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    transform: translateX(30px) scaleX(0.75);
+    transform-origin: right center;
+  }
+
+  .header.is-scrolled .nav.open {
+    transform: translateX(0) scaleX(1);
+  }
+
+  .header.is-scrolled .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header.is-scrolled .nav a:not(.nav-cta) {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .header.is-scrolled .nav .nav-cta {
+    padding: 8px 14px;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .hero {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: flex;
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: stretch;
+    /* Define o espaço interno acima do conteúdo. */
+
+    padding-top: 65px;
+    /* Define o espaço interno abaixo do conteúdo. */
+
+    padding-bottom: 78px;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 50px;
+  }
+
+  .hero-title {
+    /* Define o tamanho do texto. */
+
+    font-size: clamp(43px, 12vw, 62px);
+    /* Define o espaço externo ao redor do elemento. */
+
+    margin: 23px 0 20px;
+  }
+
+  .hero-description {
+    /* Define o tamanho do texto. */
+
+    font-size: 17px;
+  }
+
+  .hero-actions {
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 18px;
+    /* Define se os itens flexíveis podem quebrar para outra linha. */
+
+    flex-wrap: wrap;
+  }
+
+  .hero-note {
+    /* Define o espaço externo acima do elemento. */
+
+    margin-top: 35px;
+    /* Define o tamanho do texto. */
+
+    font-size: 9px;
+  }
+
+  .hero-visual {
+    /* Define a altura do elemento. */
+
+    height: 410px;
+    /* Define o espaço externo ao redor do elemento. */
+
+    margin: 0 12px;
+  }
+
+  .hero-photo {
+    /* Define simultaneamente os afastamentos em relação aos quatro lados. */
+
+    inset: 0 25px 25px 20px;
+    /* Arredonda os cantos do elemento. */
+
+    border-radius: 180px 180px 18px 18px;
+  }
+
+  .hero-stamp {
+    /* Define a largura do elemento. */
+
+    width: 120px;
+    /* Define a altura do elemento. */
+
+    height: 120px;
+    /* Define a distância direita em relação à referência de posicionamento. */
+
+    right: -16px;
+    /* Define a distância superior em relação à referência de posicionamento. */
+
+    top: 45px;
+    /* Define a espessura das bordas do elemento. */
+
+    border-width: 5px;
+  }
+
+  .hero-stamp span {
+    /* Define o tamanho do texto. */
+
+    font-size: 7px;
+  }
+
+  .hero-stamp strong {
+    /* Define o tamanho do texto. */
+
+    font-size: 15px;
+  }
+
+  .hero-caption {
+    /* Define a distância esquerda em relação à referência de posicionamento. */
+
+    left: 20px;
+    /* Define o tamanho do texto. */
+
+    font-size: 7px;
+  }
+
+  .hero-bottom-label {
+    /* Define a distância inferior em relação à referência de posicionamento. */
+
+    bottom: 25px;
+    /* Define o tamanho do texto. */
+
+    font-size: 7px;
+  }
+
+  .intro-band {
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 75px 0;
+  }
+
+  .intro-inner {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: block;
+  }
+
+  .intro-inner h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 39px;
+    /* Define o espaço externo ao redor do elemento. */
+
+    margin: 28px 0 20px;
+  }
+
+  .intro-inner > p:last-child {
+    /* Define o tamanho do texto. */
+
+    font-size: 13px;
+  }
+
+  .about {
+    /* Define o espaço interno acima do conteúdo. */
+
+    padding-top: 75px;
+    /* Define o espaço interno abaixo do conteúdo. */
+
+    padding-bottom: 80px;
+  }
+
+  .about-grid {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: flex;
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 45px;
+    /* Define o espaço interno acima do conteúdo. */
+
+    padding-top: 40px;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: stretch;
+  }
+
+  .about-image {
+    /* Define a altura do elemento. */
+
+    height: 390px;
+    /* Define o espaço externo à direita do elemento. */
+
+    margin-right: 10px;
+  }
+
+  .about-copy h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 42px;
+  }
+
+  .about-copy p {
+    /* Define o tamanho do texto. */
+
+    font-size: 13px;
+  }
+
+  .services {
+    /* Define o espaço interno abaixo do conteúdo. */
+
+    padding-bottom: 80px;
+  }
+
+  .experiences {
+    /* Define o espaço interno abaixo do conteúdo. */
+
+    padding-bottom: 85px;
+  }
+
+  .experiences-heading {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: block;
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 40px 0 28px;
+  }
+
+  .experiences-heading h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 45px;
+    /* Define o espaço externo abaixo do elemento. */
+
+    margin-bottom: 17px;
+  }
+
+  .experiences-heading > p {
+    /* Define o tamanho do texto. */
+
+    font-size: 12px;
+  }
+
+  .carousel-hint {
+    /* Define o tamanho do texto. */
+
+    font-size: 8px;
+    /* Define o espaço entre os caracteres do texto. */
+
+    letter-spacing: .08em;
+  }
+
+  .carousel-button {
+    /* Define a largura do elemento. */
+
+    width: 38px;
+    /* Define a altura do elemento. */
+
+    height: 38px;
+  }
+
+  .carousel-track {
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 18px;
+  }
+
+  .experience-card {
+    /* Define o tamanho inicial de um item no flexbox. */
+
+    flex-basis: calc(100vw - 68px);
+  }
+
+  .experience-image {
+    /* Mantém a proporção entre largura e altura do elemento. */
+
+    aspect-ratio: 1.3;
+  }
+
+  .experience-copy {
+    /* Define a menor altura permitida para o elemento. */
+
+    min-height: 178px;
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 19px 18px 22px;
+  }
+
+  .experience-copy h3 {
+    /* Define o tamanho do texto. */
+
+    font-size: 20px;
+  }
+
+  .services-heading {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: block;
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 40px 0 28px;
+  }
+
+  .services-heading h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 45px;
+    /* Define o espaço externo abaixo do elemento. */
+
+    margin-bottom: 18px;
+  }
+
+  .services-heading > p {
+    /* Define o tamanho do texto. */
+
+    font-size: 12px;
+  }
+
+  .service-card {
+    /* Define a quantidade e as larguras das colunas da grade. */
+
+    grid-template-columns: 25px 42px 1fr 15px;
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 10px;
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 22px 0;
+  }
+
+  .service-icon {
+    /* Define a largura do elemento. */
+
+    width: 40px;
+    /* Define a altura do elemento. */
+
+    height: 40px;
+    /* Define o tamanho do texto. */
+
+    font-size: 19px;
+  }
+
+  .service-content h3 {
+    /* Define o tamanho do texto. */
+
+    font-size: 16px;
+  }
+
+  .service-content p {
+    /* Define o tamanho do texto. */
+
+    font-size: 11px;
+  }
+
+  .service-detail {
+    /* Define o tamanho do texto. */
+
+    font-size: 7px;
+    /* Define a altura de cada linha de texto. */
+
+    line-height: 1.5;
+  }
+
+  .service-arrow {
+    /* Define o tamanho do texto. */
+
+    font-size: 15px;
+  }
+
+  .quote-section {
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 75px 0;
+  }
+
+  .quote-inner h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: clamp(43px, 11vw, 65px);
+    /* Define o espaço externo ao redor do elemento. */
+
+    margin: 30px 0 40px;
+  }
+
+  .quote-bottom {
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: start;
+  }
+
+  .approach {
+    /* Define o espaço interno acima do conteúdo. */
+
+    padding-top: 75px;
+    /* Define o espaço interno abaixo do conteúdo. */
+
+    padding-bottom: 80px;
+  }
+
+  .approach-grid {
+    /* Define o modelo de layout e como o elemento participa do fluxo. */
+
+    display: block;
+    /* Define o espaço interno acima do conteúdo. */
+
+    padding-top: 40px;
+  }
+
+  .approach-grid > h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 47px;
+    /* Define o espaço externo abaixo do elemento. */
+
+    margin-bottom: 40px;
+  }
+
+  .approach-viewport {
+    /* Define quanto dos cartões vizinhos fica visível no carrossel vertical. */
+
+    --approach-peek: 58px;
+  }
+
+  .contact {
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 75px 0;
+  }
+
+  .contact h2 {
+    /* Define o tamanho do texto. */
+
+    font-size: 48px;
+  }
+
+  .contact-inner {
+    /* Define o espaço entre itens de um contêiner grid ou flex. */
+
+    gap: 35px;
+  }
+
+  .contact-actions {
+    /* Define a direção em que os itens flexíveis são organizados. */
+
+    flex-direction: column;
+    /* Alinha os itens no eixo transversal do contêiner. */
+
+    align-items: start;
+  }
+
+  .contact-watermark {
+    /* Define o tamanho do texto. */
+
+    font-size: 190px;
+    /* Define a distância direita em relação à referência de posicionamento. */
+
+    right: -20px;
+    /* Define a distância inferior em relação à referência de posicionamento. */
+
+    bottom: -65px;
+  }
+
+  .footer {
+    /* Define o espaço interno entre o conteúdo e as bordas do elemento. */
+
+    padding: 25px 0;
+    /* Define a menor altura permitida para o elemento. */
+
+    min-height: auto;
+    /* Define se os itens flexíveis podem quebrar para outra linha. */
+
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    /* Define a ordem visual do item em um contêiner flex ou grid. */
+
+    order: 3;
+    /* Define a largura do elemento. */
+
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   SISTEMA VISUAL CONTEMPORÂNEO — seções internas
+   ========================================================= */
+body {
+  background:
+    radial-gradient(circle at 8% 24%, rgba(140, 160, 159, .13), transparent 19%),
+    linear-gradient(180deg, #f6f8f7 0%, #edf2f0 100%);
+}
+
+main { position: relative; }
+
+.about,
+.services,
+.experiences,
+.approach {
+  position: relative;
+  isolation: isolate;
+}
+
+.about {
+  margin-top: 42px;
+  margin-bottom: 42px;
+  padding: 76px clamp(24px, 5vw, 74px) 84px;
+  width: min(calc(var(--max) + 6vw), calc(100% - 6vw));
+  border: 1px solid rgba(1, 40, 42, .09);
+  border-radius: 38px;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 24px 70px rgba(1, 40, 42, .08);
+  backdrop-filter: blur(12px);
+}
+
+.about::before,
+.experiences::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(89, 113, 116, .16), transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.about::before { top: -70px; right: -70px; }
+
+.about-image {
+  border-radius: 28px 28px 108px 28px;
+  box-shadow: 18px 18px 0 rgba(89, 113, 116, .13), 0 24px 44px rgba(1, 40, 42, .15);
+}
+
+.about-image::before { border-color: rgba(255, 255, 255, .62); }
+.about-copy h2, .services-heading h2, .experiences-heading h2, .approach-grid > h2 { letter-spacing: -.065em; }
+
+.services {
+  padding-top: 76px;
+  padding-bottom: 105px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+}
+
+.service-card {
+  min-height: 248px;
+  grid-template-columns: 42px 1fr 26px;
+  grid-template-rows: auto 1fr;
+  gap: 16px 18px;
+  padding: 27px;
+  border: 1px solid rgba(1, 40, 42, .1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 10px 28px rgba(1, 40, 42, .045);
+}
+
+.service-card .service-number { grid-column: 1; grid-row: 1; padding: 0; }
+.service-card .service-icon { grid-column: 3; grid-row: 1; width: 44px; height: 44px; font-size: 19px; }
+.service-card .service-content { grid-column: 1 / -1; grid-row: 2; }
+.service-card .service-arrow { display: none; }
+.service-card:hover { padding: 27px; background: #01282a; border-color: #01282a; box-shadow: 0 22px 38px rgba(1, 40, 42, .2); }
+.service-card:hover .service-content h3, .service-card:hover .service-content p { color: #fff; }
+.service-card:hover .service-detail, .service-card:hover .service-number { color: #b9cfcb; }
+.service-card:hover .service-icon { background: #fff; color: #01282a; }
+
+.experiences {
+  width: min(calc(var(--max) + 6vw), calc(100% - 6vw));
+  padding: 78px clamp(24px, 5vw, 74px) 88px;
+  border-radius: 38px;
+  color: #f7faf9;
+  background: linear-gradient(135deg, #022e30 0%, #011d1f 100%);
+  overflow: hidden;
+}
+
+.experiences::before { top: -100px; left: 38%; background: radial-gradient(circle, rgba(169, 192, 189, .26), transparent 68%); }
+.experiences .section-heading, .experiences .experiences-heading, .experiences .carousel-toolbar { position: relative; z-index: 1; }
+.experiences .eyebrow, .experiences .section-index, .experiences .experiences-heading > p, .experiences .carousel-hint, .experiences .carousel-count { color: #b9cfcb; }
+.experiences .eyebrow-line { background: #b9cfcb; }
+.experiences .experiences-heading h2 em { color: #b9cfcb; }
+.experiences .carousel-count b { color: #fff; }
+.experiences .carousel-button { color: #fff; border-color: rgba(255,255,255,.28); }
+.experiences .carousel-button:not(:disabled):hover { background: #fff; color: #01282a; border-color: #fff; }
+
+.quote-section {
+  margin-top: 42px;
+  background: radial-gradient(circle at 78% 8%, rgba(255,255,255,.17), transparent 24%), linear-gradient(135deg, #597174 0%, #34575a 100%);
+}
+
+.approach { padding-top: 116px; padding-bottom: 126px; }
+.approach-grid { padding: 58px; border-radius: 34px; background: rgba(255,255,255,.76); border: 1px solid rgba(1,40,42,.08); box-shadow: 0 22px 55px rgba(1,40,42,.07); }
+.approach-steps article { border-radius: 18px; border-left-width: 4px; }
+
+@media (max-width: 900px) {
+  .service-list { grid-template-columns: 1fr; }
+  .about, .experiences { width: min(var(--max), calc(100% - 7vw)); }
+  .approach-grid { padding: 36px; }
+}
+
+@media (max-width: 680px) {
+  .about, .experiences { width: calc(100% - 32px); margin-top: 20px; margin-bottom: 20px; border-radius: 25px; }
+  .about { padding: 48px 22px 54px; }
+  .experiences { padding: 50px 22px 58px; }
+  .about-image { border-radius: 22px 22px 76px 22px; box-shadow: 10px 10px 0 rgba(89, 113, 116, .12), 0 18px 35px rgba(1, 40, 42, .14); }
+  .service-card { min-height: 222px; padding: 24px; }
+  .service-card:hover { padding: 24px; }
+  .approach { padding-top: 74px; padding-bottom: 80px; }
+  .approach-grid { padding: 28px 20px; border-radius: 24px; }
+}
+
+/* ACESSIBILIDADE */
+
+/* Reduz transições e rolagem animada para quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    /* Define se a rolagem até âncoras é suave ou imediata. */
+
+    scroll-behavior: auto !important;
+    /* Define a duração das transições CSS. */
+
+    transition-duration: .01ms !important;
+    /* Define quanto tempo a animação CSS leva para terminar. */
+
+    animation-duration: .01ms !important;
+  }
+
+}
+
+/* =========================================================
+   ÁREA INICIAL COM FUNDO PRETO LUXUOSO (HEADER + HERO)
+   ========================================================= */
+
+.hero-stage {
+  /* Fundo preto nobre com iluminação atmosférica sutil */
+  background: #050808;
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 22%, rgba(89, 113, 116, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 20% 75%, rgba(1, 40, 42, 0.5) 0%, transparent 65%),
+    #050808;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(85px);
+  will-change: transform;
+  z-index: 0;
+}
+
+.hero-glow-1 {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(89, 113, 116, 0.18) 0%, transparent 70%);
+  top: -120px;
+  right: -80px;
+  animation: glowDrift1 12s infinite ease-in-out alternate;
+}
+
+.hero-glow-2 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(1, 40, 42, 0.45) 0%, transparent 70%);
+  bottom: -100px;
+  left: -80px;
+  animation: glowDrift2 14s infinite ease-in-out alternate;
+}
+
+@keyframes glowDrift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-35px, 45px) scale(1.1); }
+}
+
+@keyframes glowDrift2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -35px) scale(1.12); }
+}
+
+/* Header na área inicial escura */
+.hero-stage .header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 20;
+}
+
+.hero-stage .brand {
+  color: var(--white);
+}
+
+.hero-stage .brand-mark {
+  color: var(--white);
+  filter: none;
+}
+
+.hero-stage .brand b {
+  color: var(--white);
+}
+
+.hero-stage .brand small {
+  color: #8ca09f;
+}
+
+.hero-stage .header:not(.is-scrolled) .nav a:not(.nav-cta) {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+
+.hero-stage .header:not(.is-scrolled) .nav a:not(.nav-cta):hover {
+  color: var(--white);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+}
+
+.hero-stage .header:not(.is-scrolled) .nav .nav-cta {
+  background: #ffffff;
+  color: #01282a;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-stage .header:not(.is-scrolled) .nav .nav-cta:hover {
+  background: #eaf0ef;
+  color: #01282a;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.hero-stage .menu-toggle span:not(.menu-arrow) {
+  background: var(--white);
+}
+
+/* Hero na área inicial escura */
+.hero-stage .hero {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-stage .eyebrow {
+  color: #8ca09f;
+}
+
+.hero-stage .eyebrow-line {
+  background: #8ca09f;
+  box-shadow: 0 0 10px rgba(140, 160, 159, 0.5);
+}
+
+.hero-stage .hero-title {
+  color: #ffffff;
+  letter-spacing: -.055em;
+}
+
+.hero-stage .hero-title em {
+  background: linear-gradient(135deg, #ffffff 0%, #d5e6e5 45%, #8ca09f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-style: normal;
+  text-shadow: none;
+}
+
+.hero-stage .hero-description {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hero-stage .button-dark {
+  background: #ffffff;
+  color: #01282a;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-stage .button-dark:hover {
+  background: #eaf0ef;
+  color: #01282a;
+  box-shadow: 0 12px 38px rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.hero-stage .text-link {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-stage .text-link:hover {
+  color: #8ca09f;
+}
+
+.hero-stage .hero-note {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.hero-stage .note-dot {
+  background: #8ca09f;
+  box-shadow: 0 0 8px #8ca09f, 0 0 18px rgba(140, 160, 159, 0.6);
+  animation: noteGlow 2.6s infinite ease-in-out;
+}
+
+@keyframes noteGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.hero-stage .hero-bottom-label {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* Moldura fotográfica da Hero sobre fundo preto */
+.hero-stage .hero-photo {
+  border-radius: 220px 220px 28px 28px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14),
+              0 30px 80px rgba(0, 0, 0, 0.8);
+  background: #0d1718;
+}
+
+.hero-stage .hero-photo::after {
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(5, 8, 8, 0.4) 75%,
+    rgba(5, 8, 8, 0.9) 100%
+  );
+}
+
+.hero-stage .hero-photo img {
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.hero-stage .hero-stamp {
+  background: rgba(10, 22, 23, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  border: 5px solid #050808;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.hero-stage .hero-stamp strong {
+  color: #8ca09f;
+  text-shadow: 0 0 14px rgba(140, 160, 159, 0.45);
+}
+
+.hero-stage .hero-orbit {
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.hero-stage .hero-caption {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hero-stage .hero-caption i {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Barra flutuante pós-rolagem (.header.is-scrolled) permanece límpida e legível */
+.hero-stage .header.is-scrolled .nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px rgba(1, 40, 42, .13);
+}
+
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta) {
+  color: var(--deep) !important;
+  text-shadow: none !important;
+}
+
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta):hover {
+  color: var(--sage) !important;
+  text-shadow: none !important;
+}
+
+.hero-stage .header.is-scrolled .nav .nav-cta {
+  background: var(--deep) !important;
+  color: var(--white) !important;
+  box-shadow: none !important;
+}
+
+.hero-stage .header.is-scrolled .nav .nav-cta:hover {
+  background: var(--sage) !important;
+  color: var(--white) !important;
+}
+
+.hero-stage .header.is-scrolled .menu-toggle {
+  background: var(--deep);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-stage .header.is-scrolled .menu-toggle.active {
+  background: var(--sage);
+}
+
+/* Rodapé escuro integrado */
+.footer-wrap-dark {
+  background: #050808;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-wrap-dark .footer {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.footer-wrap-dark .brand-footer {
+  color: var(--white);
+}
+
+.footer-wrap-dark .brand-footer b {
+  color: var(--white);
+}
+
+.footer-wrap-dark .brand-footer small {
+  color: #8ca09f;
+}
+
+.footer-wrap-dark .brand-footer .brand-mark {
+  color: var(--white);
+}
+
+.footer-wrap-dark .footer-copy,
+.footer-wrap-dark .footer-top {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-wrap-dark .footer-top:hover {
+  color: var(--white);
+}
+
+/* Adaptação mobile da navegação na área inicial escura */
+@media (max-width: 680px) {
+  .hero-stage .header:not(.is-scrolled) .nav {
+    background: rgba(8, 12, 13, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .hero-stage .header:not(.is-scrolled) .nav a:not(.nav-cta) {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .hero-stage .header:not(.is-scrolled) .nav a:not(.nav-cta):hover {
+    color: #8ca09f;
+  }
+
+  .hero-stage .header:not(.is-scrolled) .nav .nav-cta {
+    background: #ffffff;
+    color: #01282a;
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Acabamento de marca: auras discretas e superfícies alinhadas. */
+.site-shell {
+  background:
+    radial-gradient(600px 420px at 8% 39%, rgba(140, 160, 159, .16), transparent 68%),
+    radial-gradient(700px 500px at 92% 61%, rgba(89, 113, 116, .14), transparent 68%);
+}
+
+.intro-band, .quote-section, .contact { isolation: isolate; }
+
+.intro-band::after, .quote-section::before, .contact::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(12px);
+}
+
+.intro-inner, .contact-inner { position: relative; z-index: 1; }
+
+.intro-band::after {
+  top: -48%; right: -8%;
+  background: radial-gradient(circle, rgba(169, 192, 189, .25), rgba(89, 113, 116, .08) 35%, transparent 68%);
+}
+
+.quote-section {
+  margin-top: 48px;
+  background-color: #021f21;
+  background-image:
+    linear-gradient(116deg, rgba(1, 40, 42, .97) 0%, rgba(4, 55, 57, .96) 51%, rgba(1, 31, 33, .98) 100%),
+    linear-gradient(rgba(185, 207, 203, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 207, 203, .06) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  border-top: 1px solid rgba(185, 207, 203, .18);
+  border-bottom: 1px solid rgba(185, 207, 203, .12);
+}
+
+.quote-section::before {
+  top: -34%; right: 3%;
+  background: radial-gradient(circle, rgba(169, 192, 189, .30), rgba(89, 113, 116, .16) 36%, transparent 69%);
+}
+
+.quote-section::after { opacity: .5; background: linear-gradient(90deg, transparent, rgba(185, 207, 203, .16), transparent); }
+.quote-shape { background: radial-gradient(circle, rgba(169, 192, 189, .20) 0%, rgba(89, 113, 116, .08) 40%, transparent 70%); }
+.quote-inner { position: relative; z-index: 1; }
+.quote-inner h2 em { color: #b9cfcb; }
+
+.contact::after {
+  bottom: -46%; left: 17%;
+  background: radial-gradient(circle, rgba(89, 113, 116, .28), transparent 68%);
+}
+
+.hero-client-focus {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(185, 207, 203, .3);
+  border-radius: 999px;
+  color: #b9cfcb;
+  background: rgba(185, 207, 203, .08);
+  font: 700 9px/1.2 var(--font-body);
+  letter-spacing: .12em;
+}
+
+/* Grid de serviÃ§os com altura, Ã­cone e texto alinhados. */
+.service-list { align-items: stretch; }
+.service-card {
+  grid-template-columns: 42px minmax(0, 1fr) 44px;
+  grid-template-rows: 44px minmax(132px, 1fr);
+  height: 100%;
+  min-height: 270px;
+  align-items: start;
+}
+.service-card .service-icon { justify-self: end; }
+.service-card .service-content { align-self: end; }
+.service-content p { min-height: 63px; }
+
+@media (max-width: 680px) {
+  .quote-section { margin-top: 24px; background-size: auto, 26px 26px, 26px 26px; }
+  .hero-client-focus { margin-bottom: 13px; font-size: 11px; }
+  .service-card { min-height: 238px; grid-template-rows: 44px minmax(112px, 1fr); }
+  .service-content p { min-height: 0; }
+}
+
+/* Ajustes de marca, conteúdo e interação. */
+body {
+  background:
+    radial-gradient(circle at 8% 24%, rgba(203, 212, 194, .24), transparent 20%),
+    linear-gradient(180deg, #fffcff 0%, #f5f7f2 100%);
+}
+
+.hero-stage {
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 22%, rgba(31, 122, 140, .25) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 20% 75%, rgba(80, 81, 79, .44) 0%, transparent 65%),
+    #202726;
+}
+
+.hero-glow-1 { background: radial-gradient(circle, rgba(31, 122, 140, .24) 0%, transparent 70%); }
+.hero-glow-2 { background: radial-gradient(circle, rgba(80, 81, 79, .55) 0%, transparent 70%); }
+.hero-stage .brand small,
+.footer-wrap-dark .brand-footer small { color: #cbd4c2; }
+.hero-stage .eyebrow,
+.hero-stage .eyebrow-line,
+.hero-stage .hero-stamp strong,
+.hero-stage .note-dot { color: #cbd4c2; }
+.hero-stage .eyebrow-line { background: #cbd4c2; }
+.hero-stage .hero-stamp strong { color: #cbd4c2; }
+.hero-stage .button-dark,
+.hero-stage .header:not(.is-scrolled) .nav .nav-cta { color: #50514f; }
+.hero-stage .hero-photo { background: #50514f; }
+.hero-stage .hero-photo img { object-position: center 32%; }
+.hero-stage .note-dot { background: #cbd4c2; }
+
+.service-card:hover {
+  background: #50514f;
+  border-color: #50514f;
+  box-shadow: 0 22px 38px rgba(80, 81, 79, .2);
+}
+.service-card:hover .service-icon { color: #50514f; }
+.service-card:hover .service-arrow { color: #cbd4c2; border-color: rgba(203, 212, 194, .45); }
+.service-card::before {
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(31, 122, 140, .12), transparent 70%);
+}
+.service-card {
+  min-height: 320px;
+  grid-template-rows: 44px minmax(190px, 1fr);
+}
+.service-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.service-arrow:focus-visible,
+.contact-links a:focus-visible,
+.whatsapp-float:focus-visible {
+  outline: 3px solid var(--khaki);
+  outline-offset: 4px;
+}
+
+.career-milestones {
+  display: grid;
+  gap: 0;
+  margin: 22px 0 16px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.career-milestones li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.about-copy .career-milestones span {
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.about-copy .career-milestones p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.about-copy .about-credentials {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--sage);
+  background: rgba(203, 212, 194, .28);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.service-footnote { color: #50514f; }
+.experiences {
+  background: linear-gradient(135deg, #50514f 0%, #263b3d 100%);
+}
+.experiences::before {
+  background: radial-gradient(circle, rgba(31, 122, 140, .38), transparent 68%);
+}
+.experiences .eyebrow,
+.experiences .section-index,
+.experiences .experiences-heading > p,
+.experiences .carousel-hint,
+.experiences .carousel-count { color: #cbd4c2; }
+.experiences .eyebrow-line { background: #cbd4c2; }
+.experiences .experiences-heading h2 em { color: #fff; }
+.experiences .carousel-button:not(:disabled):hover { color: #50514f; }
+.experience-proof {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 25px;
+  background:
+    linear-gradient(135deg, rgba(31, 122, 140, .96), rgba(31, 83, 91, .98));
+}
+.experience-proof::after { display: none; }
+.experience-card:nth-child(even) .experience-proof {
+  background: linear-gradient(135deg, #50514f, #313735);
+}
+.experience-card:nth-child(3n) .experience-proof {
+  background: linear-gradient(135deg, #1f7a8c, #155561);
+}
+.experience-proof-value {
+  color: #fffcff;
+  font: 700 clamp(32px, 4vw, 52px)/1 var(--font-display);
+  letter-spacing: -.06em;
+}
+.experience-card:nth-child(3) .experience-proof-value { font-size: clamp(26px, 3vw, 38px); }
+.experience-proof-label {
+  color: #cbd4c2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.experience-copy { min-height: 205px; }
+
+.quote-section {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(255, 255, 255, .17), transparent 24%),
+    linear-gradient(135deg, #1f7a8c 0%, #34575a 100%);
+}
+.quote-section::before {
+  background: radial-gradient(circle, rgba(195, 178, 153, .28), rgba(31, 122, 140, .16) 36%, transparent 69%);
+}
+.quote-inner h2 em { color: #cbd4c2; }
+.contact { background: linear-gradient(180deg, #50514f 0%, #202726 100%); }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 8px;
+}
+.contact-links a {
+  color: rgba(255, 252, 255, .8);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: rgba(203, 212, 194, .48);
+  text-underline-offset: 4px;
+}
+.contact-links a:hover { color: #cbd4c2; }
+.contact-location {
+  padding-left: 15px;
+  color: #cbd4c2;
+  font-size: 11px;
+}
+.footer-wrap-dark { background: #202726; }
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 999;
+  right: max(22px, calc((100vw - 1380px) / 2));
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 252, 255, .2);
+  border-radius: 999px;
+  background: #1f7a8c;
+  box-shadow: 0 12px 32px rgba(32, 39, 38, .24);
+  color: #fffcff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float:hover {
+  background: #50514f;
+  box-shadow: 0 16px 38px rgba(32, 39, 38, .32);
+}
+.whatsapp-float span { font-size: 16px; }
+
+@media (max-width: 680px) {
+  .service-card { min-height: 300px; grid-template-rows: 44px minmax(170px, 1fr); }
+  .experience-card { flex-basis: 80vw; }
+  .experience-proof { min-height: 190px; }
+  .contact-links { gap: 10px 16px; }
+  .whatsapp-float { right: 16px; bottom: 16px; padding: 12px 15px; }
+  .hero-note { max-width: calc(100% - 140px); align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+}
+
+/* IDENTIDADE NOTURNA */
+:root {
+  --night: #0b1112;
+  --surface: #111b1d;
+  --surface-raised: #172426;
+  --text: #edf3f1;
+  --muted: #aab9b6;
+  --sage: #69b8b5;
+  --line: rgba(203, 212, 194, .14);
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-color: #3a5557 #0b1112;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1112;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #0b1112;
+  border-radius: 999px;
+  background: #3a5557;
+}
+
+.site-shell {
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 12% 42%, rgba(31, 122, 140, .12), transparent 34%),
+    radial-gradient(ellipse at 92% 78%, rgba(105, 184, 181, .07), transparent 30%),
+    var(--night);
+}
+
+body {
+  background: var(--night);
+  color: var(--text);
+}
+
+main {
+  background: linear-gradient(180deg, #0a1011 0%, #101a1c 42%, #0b1112 100%);
+}
+
+.about {
+  border-color: rgba(203, 212, 194, .13);
+  background: linear-gradient(145deg, rgba(24, 41, 43, .98), rgba(17, 29, 31, .98));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+.about::before {
+  background: radial-gradient(circle, rgba(105, 184, 181, .15), transparent 68%);
+}
+
+.about-image::before {
+  border-color: rgba(105, 184, 181, .55);
+}
+
+.image-tag {
+  border: 1px solid rgba(203, 212, 194, .18);
+  background: rgba(17, 27, 29, .92);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+}
+
+.about-copy p,
+.about-copy .lead,
+.services-heading > p,
+.service-content p,
+.service-footnote,
+.experiences-heading > p,
+.experience-copy p,
+.approach-steps p {
+  color: var(--muted);
+}
+
+.about-copy .about-credentials {
+  border-left-color: var(--sage);
+  background: rgba(105, 184, 181, .09);
+}
+
+.career-milestones,
+.career-milestones li,
+.section-heading {
+  border-color: var(--line);
+}
+
+.services {
+  color: var(--text);
+  width: 100%;
+  margin: 48px 0;
+  padding: clamp(68px, 7vw, 100px) max(4.5vw, calc((100vw - var(--max)) / 2));
+  border-top: 1px solid rgba(105, 184, 181, .16);
+  border-bottom: 1px solid rgba(105, 184, 181, .12);
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(105, 184, 181, .1), transparent 38%),
+    linear-gradient(125deg, #101a1c 0%, #172729 52%, #111c1e 100%);
+}
+
+.service-card {
+  border-color: rgba(203, 212, 194, .12);
+  background: linear-gradient(145deg, #1d3032, #172628);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+}
+
+.service-card:hover {
+  border-color: rgba(105, 184, 181, .42);
+  background: linear-gradient(145deg, #254144, #1a3032);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, .28);
+}
+
+.service-card::before {
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(105, 184, 181, .12), transparent 70%);
+}
+
+.service-icon {
+  border: 1px solid rgba(105, 184, 181, .17);
+  background: rgba(105, 184, 181, .1);
+  color: #8bd1cc;
+}
+
+.service-card:hover .service-icon {
+  background: #69b8b5;
+  color: #0b1112;
+}
+
+.service-card:hover .service-content h3,
+.service-card:hover .service-content p {
+  color: var(--text);
+}
+
+.service-card:hover .service-detail,
+.service-card:hover .service-number {
+  color: #b8d5d0;
+}
+
+.service-number,
+.service-detail,
+.service-arrow {
+  color: #8bd1cc;
+}
+
+.service-footnote {
+  color: #94a6a3;
+}
+
+.experiences {
+  border: 1px solid rgba(203, 212, 194, .12);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(105, 184, 181, .2), transparent 38%),
+    linear-gradient(135deg, #1b3032 0%, #101b1d 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .24);
+}
+
+.experiences::before {
+  background: radial-gradient(circle, rgba(105, 184, 181, .16), transparent 68%);
+}
+
+.experience-card {
+  border: 1px solid rgba(203, 212, 194, .12);
+  background: #1b2a2c;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+}
+
+.experience-card.is-active {
+  border-color: rgba(105, 184, 181, .36);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .34);
+}
+
+.experience-copy {
+  background: linear-gradient(180deg, #1b2a2c, #162325);
+}
+
+.experience-copy h3 {
+  color: var(--text);
+}
+
+.experience-copy p {
+  color: #aab9b6;
+}
+
+.experience-topic,
+.experience-proof-label {
+  color: #b8d5d0;
+}
+
+.experience-proof {
+  background: linear-gradient(135deg, #1f7a8c, #16474d);
+}
+
+.experience-card:nth-child(even) .experience-proof {
+  background: linear-gradient(135deg, #344748, #1b292a);
+}
+
+.experience-card:nth-child(3n) .experience-proof {
+  background: linear-gradient(135deg, #216d74, #143a3e);
+}
+
+.carousel-button {
+  border-color: rgba(203, 212, 194, .2);
+  color: var(--text);
+}
+
+.carousel-button:not(:disabled):hover {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #0b1112;
+}
+
+.quote-section {
+  border-color: rgba(105, 184, 181, .2);
+  background-color: #172729;
+  background-image:
+    linear-gradient(116deg, rgba(17, 34, 36, .98), rgba(25, 55, 57, .96) 55%, rgba(13, 27, 29, .98)),
+    linear-gradient(rgba(185, 207, 203, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 207, 203, .045) 1px, transparent 1px);
+}
+
+.quote-inner h2 em {
+  color: #88c8c3;
+}
+
+.quote-bottom {
+  border-color: rgba(203, 212, 194, .2);
+}
+
+.approach-grid {
+  border: 1px solid rgba(203, 212, 194, .13);
+  background: linear-gradient(145deg, rgba(21, 36, 38, .98), rgba(13, 23, 25, .98));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .24);
+}
+
+.approach-step-count b {
+  color: var(--text);
+}
+
+.approach-step-button {
+  border-color: rgba(203, 212, 194, .2);
+  color: var(--text);
+}
+
+.approach-step-button:hover {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #0b1112;
+}
+
+.approach-steps article {
+  border-color: rgba(203, 212, 194, .12);
+  border-left-color: var(--sage);
+  background: #1a2a2c;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+}
+
+.approach-steps article:not(.is-active) {
+  opacity: .72;
+  filter: none;
+}
+
+.approach-steps article.is-active {
+  border-color: rgba(105, 184, 181, .3);
+  border-left-color: var(--sage);
+  background: #203639;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .34);
+}
+
+.approach-steps article > span {
+  color: #8bd1cc;
+}
+
+.approach-steps h3 {
+  color: var(--text);
+}
+
+.contact {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(105, 184, 181, .18), transparent 38%),
+    linear-gradient(180deg, #17282a 0%, #0d1719 100%);
+}
+
+.contact h2 em {
+  color: #88c8c3;
+}
+
+.contact-handle,
+.contact-location {
+  color: #b8d5d0;
+}
+
+.contact-links a {
+  color: #d3ddda;
+  text-decoration-color: rgba(105, 184, 181, .45);
+}
+
+.contact-links a:hover {
+  color: #88c8c3;
+}
+
+.footer-wrap-dark {
+  background: #080d0e;
+  border-top-color: rgba(203, 212, 194, .12);
+}
+
+.whatsapp-float {
+  border-color: rgba(203, 212, 194, .22);
+  background: #1f7a8c;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .4);
+}
+
+.whatsapp-float:hover {
+  background: #286a70;
+}
+
+.header.is-scrolled .nav,
+.hero-stage .header.is-scrolled .nav {
+  border-color: rgba(203, 212, 194, .16);
+  background: rgba(15, 25, 26, .94);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .38);
+}
+
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta) {
+  color: var(--text) !important;
+}
+
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta):hover {
+  color: #88c8c3 !important;
+}
+
+.hero-stage .header.is-scrolled .nav .nav-cta {
+  background: #1f7a8c !important;
+  color: #fff !important;
+}
+
+.hero-stage .header.is-scrolled .nav .nav-cta:hover {
+  background: #286a70 !important;
+}
+
+.header.is-scrolled .menu-toggle,
+.hero-stage .header.is-scrolled .menu-toggle {
+  border: 1px solid rgba(203, 212, 194, .18);
+  background: #172426;
+  color: var(--text);
+}
+
+.header.is-scrolled .menu-toggle.active,
+.hero-stage .header.is-scrolled .menu-toggle.active {
+  background: #1f7a8c;
+}
+
+@media (max-width: 680px) {
+  .services {
+    margin: 28px 0;
+    padding: 58px 16px 68px;
+  }
+
+  .hero-stage .header:not(.is-scrolled) .nav {
+    border-color: rgba(203, 212, 194, .16);
+    background: rgba(12, 20, 21, .97);
+  }
+}
+
+/* LEITURA E HIERARQUIA */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.nav,
+.header.is-scrolled .nav a:not(.nav-cta),
+.header.is-scrolled .nav .nav-cta {
+  font-size: 14px;
+}
+
+.brand small,
+.footer-wrap-dark .brand-footer small {
+  font-size: 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+
+.section-index,
+.image-tag,
+.hero-client-focus,
+.hero-caption {
+  font-size: 10px;
+}
+
+.experience-topic,
+.experience-proof-label,
+.service-detail {
+  font-size: 11px;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.hero-note {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hero-bottom-label {
+  font-size: 10px;
+}
+
+.text-link,
+.button {
+  font-size: 14px;
+}
+
+.intro-inner > p:last-child,
+.about-copy p,
+.services-heading > p,
+.service-content p,
+.experiences-heading > p,
+.experience-copy p,
+.quote-bottom p,
+.approach-steps p,
+.contact-inner > div:first-child > p:last-child {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.about-copy .lead {
+  font-size: 18px;
+}
+
+.individual {
+  width: 100%;
+  max-width: none;
+  padding: 112px max(4.5vw, calc((100vw - var(--max)) / 2)) 118px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(31, 122, 140, .07), transparent 24%),
+    linear-gradient(135deg, #eff4ef, #f9faf7);
+}
+
+.individual-heading {
+  display: grid;
+  grid-template-columns: .48fr 1fr;
+  gap: 18px 48px;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.individual-heading .eyebrow {
+  grid-row: 1 / 3;
+  align-self: start;
+}
+
+.individual-heading h2 {
+  max-width: 760px;
+  color: var(--deep);
+  font: 600 clamp(38px, 5vw, 68px)/1.02 var(--font-display);
+  letter-spacing: -.06em;
+}
+
+.individual-heading h2 em {
+  color: var(--sage);
+  font-style: normal;
+}
+
+.individual-heading > p:last-child {
+  max-width: 680px;
+  color: #1e2829;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.individual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.individual-card {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid rgba(80, 81, 79, .12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 18px 44px rgba(80, 81, 79, .08);
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+
+.individual-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(31, 122, 140, .32);
+  box-shadow: 0 24px 54px rgba(31, 122, 140, .12);
+}
+
+.individual-card > span {
+  margin-bottom: 62px;
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.individual-card h3 {
+  margin-bottom: 14px;
+  color: var(--deep);
+  font: 700 25px/1.16 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.individual-card p {
+  color: #607173;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.individual-card a {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.individual-card a b {
+  color: var(--sage);
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .individual-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .individual-heading .eyebrow {
+    grid-row: auto;
+  }
+
+  .individual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .individual-card {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 680px) {
+  .individual {
+    padding: 72px 16px 78px;
+  }
+
+  .individual-heading h2 {
+    font-size: 38px;
+  }
+
+  .individual-card {
+    min-height: 320px;
+  }
+
+  .individual-card > span {
+    margin-bottom: 38px;
+  }
+}
+
+.about-copy .about-personal {
+  padding: 14px 16px;
+  border-left: 2px solid var(--sage);
+  background: rgba(31, 122, 140, .055);
+  color: var(--deep);
+  font-style: italic;
+}
+
+/* PARA QUEM / RESULTADOS — leitura direta para cada público */
+.audience {
+  padding: 110px 0 122px;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.audience-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  min-height: 290px;
+  padding: 34px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(31, 122, 140, .08), transparent 36%),
+    transparent;
+  transition: background .35s, transform .35s;
+}
+
+.audience-card:hover {
+  background: rgba(31, 122, 140, .07);
+  transform: translateY(-4px);
+}
+
+.audience-number {
+  color: var(--sage);
+  font: 700 11px/1 var(--font-body);
+  letter-spacing: .12em;
+}
+
+.audience-kicker {
+  margin-bottom: 18px;
+  color: var(--sage);
+  font: 700 10px/1 var(--font-body);
+  letter-spacing: .16em;
+}
+
+.audience-card h3 {
+  max-width: 470px;
+  margin-bottom: 16px;
+  color: var(--deep);
+  font: 700 clamp(25px, 3vw, 38px)/1.12 var(--font-display);
+  letter-spacing: -.04em;
+}
+
+.audience-card div > p:not(.audience-kicker) {
+  max-width: 520px;
+  color: #607173;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.audience-result {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.proof-section {
+  width: 100%;
+  max-width: none;
+  padding: 112px max(4.5vw, calc((100vw - var(--max)) / 2)) 118px;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 82% 15%, rgba(105, 184, 181, .16), transparent 28%),
+    linear-gradient(135deg, #17282a, #0d1719);
+}
+
+.proof-heading {
+  display: grid;
+  grid-template-columns: .45fr 1fr;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(203, 212, 194, .16);
+}
+
+.proof-heading h2 {
+  max-width: 760px;
+  font: 600 clamp(38px, 5vw, 68px)/1.02 var(--font-display);
+  letter-spacing: -.06em;
+}
+
+.proof-heading h2 em {
+  color: #88c8c3;
+  font-style: normal;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.proof-card {
+  min-height: 390px;
+  padding: 28px;
+  border: 1px solid rgba(203, 212, 194, .14);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(32, 54, 57, .92), rgba(18, 32, 34, .92));
+}
+
+.proof-index {
+  display: block;
+  margin-bottom: 52px;
+  color: #b8d5d0;
+  font-size: 10px;
+  letter-spacing: .13em;
+}
+
+.proof-card strong {
+  display: block;
+  margin-bottom: 18px;
+  color: #88c8c3;
+  font: 700 clamp(42px, 5vw, 64px)/1 var(--font-display);
+  letter-spacing: -.06em;
+}
+
+.proof-card h3 {
+  max-width: 320px;
+  margin-bottom: 12px;
+  font: 700 20px/1.25 var(--font-display);
+}
+
+.proof-card p {
+  color: #b2c1be;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.proof-note {
+  max-width: 850px;
+  margin-top: 24px;
+  color: #94a6a3;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.contact-individual-link {
+  width: fit-content;
+  color: #d3ddda;
+  border-bottom: 1px solid rgba(136, 200, 195, .55);
+}
+
+@media (max-width: 900px) {
+  .proof-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-card {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 680px) {
+  .audience {
+    padding: 72px 0 78px;
+  }
+
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-card {
+    grid-template-columns: 36px 1fr;
+    min-height: 0;
+    padding: 26px 20px;
+  }
+
+  .audience-card h3 {
+    font-size: 27px;
+  }
+
+  .proof-section {
+    padding: 72px 16px 78px;
+  }
+
+  .proof-heading h2 {
+    font-size: 38px;
+  }
+
+  .proof-card {
+    min-height: 0;
+  }
+
+  .proof-index {
+    margin-bottom: 36px;
+  }
+}
+
+.about-copy .about-credentials,
+.about-copy .career-milestones p {
+  font-size: 15px;
+}
+
+.about-copy .career-milestones span,
+.service-number,
+.approach-steps article > span {
+  font-size: 12px;
+}
+
+.services-heading > p {
+  max-width: 340px;
+}
+
+.service-content h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.service-detail {
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+
+.service-footnote {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.carousel-hint,
+.carousel-count,
+.approach-step-count {
+  font-size: 11px;
+}
+
+.experience-copy {
+  min-height: 220px;
+}
+
+.experience-copy h3 {
+  font-size: 23px;
+}
+
+.experience-number {
+  font-size: 13px;
+}
+
+.experience-proof-label {
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+
+.quote-bottom span,
+.contact-handle {
+  font-size: 12px;
+}
+
+.approach-steps h3 {
+  font-size: 20px;
+}
+
+.contact-links a,
+.contact-location {
+  font-size: 14px;
+}
+
+.footer-copy,
+.footer-top {
+  font-size: 11px;
+}
+
+.whatsapp-float {
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  .section-index {
+    font-size: 10px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-note {
+    font-size: 11px;
+  }
+
+  .service-content h3 {
+    font-size: 20px;
+  }
+
+  .experience-copy {
+    min-height: 205px;
+  }
+
+  .experience-copy h3 {
+    font-size: 21px;
+  }
+
+  .contact-links a,
+  .contact-location {
+    font-size: 13px;
+  }
+}
+
+/* História interativa */
+.about-grid {
+  align-items: start;
+}
+
+.about-image {
+  height: 620px;
+  position: sticky;
+  top: 110px;
+  overflow: visible;
+}
+
+.about-image img {
+  object-position: 54% center;
+}
+
+.about-photo-index {
+  position: absolute;
+  right: -18px;
+  bottom: 34px;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(10, 21, 22, .82);
+  color: var(--white);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .24);
+}
+
+.about-photo-index span {
+  max-width: 90px;
+  margin-bottom: 8px;
+  color: #b8d5d0;
+  font-size: 8px;
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+
+.about-photo-index strong {
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: -.04em;
+}
+
+.story-panel {
+  min-width: 0;
+}
+
+.story-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 32px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.story-tabs button {
+  position: relative;
+  min-height: 68px;
+  border: 0;
+  background: transparent;
+  color: #849696;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  transition: color .25s;
+}
+
+.story-tabs button::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: transparent;
+  transform: scaleX(.35);
+  transition: background .25s, transform .25s;
+}
+
+.story-tabs button span {
+  display: block;
+  margin-bottom: 8px;
+  color: inherit;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.story-tabs button.is-active {
+  color: var(--deep);
+}
+
+.story-tabs button.is-active::after {
+  background: var(--sage);
+  transform: scaleX(1);
+}
+
+.story-content {
+  min-height: 280px;
+}
+
+.story-page {
+  animation: storyIn .45s ease both;
+}
+
+.story-page p {
+  max-width: 620px;
+  margin-bottom: 16px;
+  color: #607173;
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+.story-page p.about-credentials {
+  max-width: none;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--sage);
+  background: rgba(31, 122, 140, .07);
+  color: var(--deep);
+  font-size: 14px;
+}
+
+.story-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.story-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--deep);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.story-next span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--sage);
+  transition: transform .25s, background .25s;
+}
+
+.story-next:hover span {
+  transform: translateX(4px);
+  background: var(--sage);
+  color: var(--white);
+}
+
+@keyframes storyIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: .85fr 1.15fr;
+    gap: 5vw;
+  }
+
+  .about-image {
+    height: 520px;
+  }
+
+  .about-photo-index {
+    right: -10px;
+    width: 132px;
+    height: 132px;
+  }
+
+  .story-tabs button {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-grid {
+    display: flex;
+  }
+
+  .about-image {
+    position: relative;
+    top: auto;
+    height: 390px;
+  }
+
+  .about-image img {
+    object-position: 56% center;
+  }
+
+  .about-photo-index {
+    right: 12px;
+    bottom: 12px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .story-panel h2 {
+    font-size: 36px;
+  }
+
+  .story-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .story-tabs button {
+    min-height: 58px;
+  }
+
+  .story-content {
+    min-height: 330px;
+  }
+
+  .story-page p {
+    font-size: 15px;
+  }
+
+  .story-footer {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-page {
+    animation: none;
+  }
+}
+
+/* Contraste e legibilidade em todas as larguras */
+.section-index,
+.carousel-hint,
+.carousel-count,
+.approach-step-count,
+.carousel-progress,
+.experience-topic,
+.experience-proof-label,
+.service-detail,
+.audience-kicker,
+.proof-index,
+.story-tabs button {
+  color: #728886;
+}
+
+.section-index,
+.carousel-hint,
+.carousel-count,
+.approach-step-count,
+.experience-topic,
+.experience-proof-label,
+.service-detail,
+.audience-kicker,
+.proof-index {
+  font-size: 12px;
+}
+
+.story-tabs button {
+  font-size: 13px;
+}
+
+.story-tabs button.is-active,
+.story-tabs button:hover {
+  color: #122a2c;
+}
+
+.about-copy p,
+.story-page p,
+.audience-card div > p:not(.audience-kicker),
+.individual-card p,
+.proof-card p,
+.experience-copy p,
+.service-content p,
+.approach-steps p,
+.intro-inner > p:last-child,
+.quote-bottom p,
+.contact-inner > div:first-child > p:last-child {
+  color: #526769;
+  -webkit-text-fill-color: currentColor;
+}
+
+.story-page p.about-credentials {
+  color: #d4dfdc;
+  background: rgba(105, 184, 181, .12);
+}
+
+.proof-card p,
+.experience-copy p,
+.individual-card p,
+.proof-note {
+  color: #bccbc8;
+}
+
+.story-tabs button {
+  color: #b5c8c5;
+}
+
+.story-tabs button.is-active,
+.story-tabs button:hover {
+  color: #edf3f1;
+}
+
+@media (min-width: 901px) {
+  .nav {
+    font-size: 14px;
+  }
+
+  .hero-description {
+    font-size: clamp(17px, 1.25vw, 20px);
+  }
+
+  .hero-title {
+    max-width: 650px;
+  }
+
+  .intro-inner > p:last-child,
+  .about-copy p,
+  .story-page p,
+  .service-content p,
+  .experiences-heading > p,
+  .experience-copy p,
+  .individual-card p,
+  .approach-steps p,
+  .contact-inner > div:first-child > p:last-child {
+    font-size: clamp(16px, 1vw, 18px);
+  }
+
+  .story-tabs button {
+    font-size: 12px;
+  }
+
+  .section-index,
+  .carousel-hint,
+  .carousel-count,
+  .approach-step-count,
+  .experience-topic,
+  .experience-proof-label,
+  .service-detail,
+  .audience-kicker,
+  .proof-index {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --max: 1320px;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero-title {
+    font-size: clamp(62px, 4.8vw, 76px);
+  }
+
+  .hero-description {
+    max-width: 590px;
+  }
+
+  .about-grid {
+    gap: 7vw;
+  }
+
+  .about-image {
+    height: 650px;
+  }
+
+  .story-tabs button {
+    min-height: 72px;
+  }
+
+  .story-content {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 8vw, 62px);
+  }
+
+  .hero-description {
+    max-width: 480px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    position: relative;
+    top: auto;
+  }
+
+  .story-panel {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-wrap,
+  .header {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  .hero-title {
+    max-width: 620px;
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .hero-description {
+    max-width: 520px;
+    font-size: 17px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    margin-top: 24px;
+  }
+
+  .nav {
+    left: 0;
+    right: 0;
+  }
+
+  .section-index {
+    max-width: 46%;
+    text-align: right;
+  }
+
+  .story-tabs {
+    margin-top: 24px;
+  }
+
+  .story-tabs button {
+    min-height: 64px;
+    font-size: 12px;
+  }
+
+  .story-content {
+    min-height: 360px;
+  }
+
+  .story-footer {
+    gap: 16px;
+  }
+
+  .audience-card div > p:not(.audience-kicker),
+  .individual-card p,
+  .proof-card p,
+  .experience-copy p,
+  .service-content p,
+  .story-page p {
+    font-size: 15px;
+  }
+
+  .section-index,
+  .carousel-hint,
+  .carousel-count,
+  .approach-step-count,
+  .experience-topic,
+  .experience-proof-label,
+  .service-detail,
+  .audience-kicker,
+  .proof-index {
+    font-size: 11px;
+  }
+
+  .footer-copy,
+  .footer-top {
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   PADRONIZAÇÃO FINAL DE ESCALA, CONTRASTE E ATMOSFERA
+   ========================================================= */
+:root {
+  --readable-muted: #aebdb9;
+  --readable-dark: #455a5c;
+  --readable-dark-strong: #263e40;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient-aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-aura span {
+  position: absolute;
+  display: block;
+  width: 420px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(105, 184, 181, .04);
+  background: radial-gradient(circle, rgba(105, 184, 181, .055), transparent 68%);
+  filter: blur(8px);
+  animation: ambientDrift 24s ease-in-out infinite alternate;
+}
+
+.ambient-aura span:nth-child(1) {
+  top: 12%;
+  left: -220px;
+}
+
+.ambient-aura span:nth-child(2) {
+  right: -180px;
+  bottom: 18%;
+  width: 520px;
+  animation-duration: 31s;
+  animation-delay: -8s;
+}
+
+.ambient-aura span:nth-child(3) {
+  top: 48%;
+  left: 42%;
+  width: 260px;
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate3d(-12px, -8px, 0) scale(.96); opacity: .58; }
+  55% { transform: translate3d(18px, 14px, 0) scale(1.04); opacity: .78; }
+  100% { transform: translate3d(-4px, 28px, 0) scale(.99); opacity: .62; }
+}
+
+.section-wrap,
+.section-heading,
+.intro-inner,
+.audience-grid,
+.about-grid,
+.services-heading,
+.service-list,
+.individual-heading,
+.individual-grid,
+.experiences-heading,
+.experience-carousel,
+.proof-heading,
+.proof-grid,
+.approach-grid,
+.contact-inner {
+  position: relative;
+}
+
+.section-heading {
+  min-height: 42px;
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: .16em;
+}
+
+.section-index {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hero-title {
+  text-wrap: balance;
+}
+
+.hero-description,
+.intro-inner > p:last-child,
+.about-copy p,
+.story-page p,
+.services-heading > p,
+.service-content p,
+.audience-card div > p:not(.audience-kicker),
+.individual-heading > p:last-child,
+.individual-card p,
+.experiences-heading > p,
+.experience-copy p,
+.proof-card p,
+.quote-bottom p,
+.approach-steps p,
+.contact-inner > div:first-child > p:last-child {
+  text-wrap: pretty;
+}
+
+.hero-description {
+  max-width: 620px;
+  color: #d0dcda;
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.72;
+}
+
+.hero-note {
+  color: #c1ceca;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.hero-client-focus,
+.hero-caption,
+.hero-bottom-label,
+.brand small,
+.footer-copy,
+.footer-top {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .12em;
+}
+
+.image-tag,
+.about-photo-index span {
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: .11em;
+}
+
+.intro-inner h2 {
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.intro-inner > p:last-child {
+  max-width: 50%;
+  color: #b9c9c5;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.72;
+}
+
+.about-copy h2,
+.services-heading h2,
+.experiences-heading h2,
+.individual-heading h2,
+.proof-heading h2,
+.approach-grid > h2,
+.contact h2 {
+  text-wrap: balance;
+}
+
+.about-copy p,
+.story-page p {
+  max-width: 620px;
+  color: #d0dcda;
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.78;
+}
+
+.about-copy .lead {
+  color: #edf3f1;
+  font-size: clamp(18px, 1.25vw, 21px);
+  line-height: 1.62;
+}
+
+.story-tabs {
+  column-gap: 8px;
+  border-bottom-color: rgba(203, 212, 194, .16);
+}
+
+.story-tabs button {
+  min-height: 72px;
+  color: #aabdb8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.story-tabs button.is-active,
+.story-tabs button:hover {
+  color: #f2f6f4;
+}
+
+.story-page p.about-credentials {
+  color: #dce8e5;
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.story-footer {
+  gap: 20px;
+  padding-top: 22px;
+}
+
+.story-next {
+  color: #edf3f1;
+  font-size: 13px;
+}
+
+.services-heading h2,
+.experiences-heading h2,
+.individual-heading h2,
+.proof-heading h2,
+.approach-grid > h2,
+.contact h2 {
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.services-heading > p,
+.experiences-heading > p,
+.individual-heading > p:last-child,
+.contact-inner > div:first-child > p:last-child {
+  max-width: 610px;
+  color: #b4c2bf;
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.72;
+}
+
+.individual-heading > p:last-child {
+  color: var(--deep);
+}
+
+.service-content h3 {
+  font-size: clamp(21px, 1.45vw, 26px);
+  line-height: 1.25;
+}
+
+.service-content p {
+  color: #b8c7c4;
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.service-detail,
+.service-number,
+.audience-kicker,
+.audience-result,
+.experience-topic,
+.experience-proof-label,
+.proof-index,
+.carousel-hint,
+.carousel-count,
+.approach-step-count,
+.section-index {
+  color: #b5cbc6;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: .12em;
+}
+
+.audience-card h3 {
+  color: #2f4a4c;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.12;
+}
+
+.audience-card div > p:not(.audience-kicker),
+.individual-card p,
+.proof-card p,
+.experience-copy p,
+.approach-steps p {
+  color: #aebfbc;
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.audience-card div > p:not(.audience-kicker) {
+  color: #5a7071;
+}
+
+.individual-card h3,
+.proof-card h3,
+.experience-copy h3,
+.approach-steps h3 {
+  line-height: 1.22;
+}
+
+.individual-card h3 {
+  font-size: 25px;
+}
+
+.proof-card h3,
+.experience-copy h3 {
+  font-size: 21px;
+}
+
+.individual-card p,
+.proof-card p,
+.experience-copy p,
+.approach-steps p {
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.individual-card p,
+.experience-copy p,
+.proof-card p {
+  color: #b2c2bf;
+}
+
+.individual-card a,
+.text-link,
+.story-next,
+.contact-handle,
+.contact-links a,
+.footer-top {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.quote-bottom p {
+  color: #c1cfcc;
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.72;
+}
+
+.quote-inner h2 {
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.contact-handle,
+.contact-location,
+.contact-links a {
+  color: #c7d7d3;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.footer-copy,
+.footer-top {
+  color: #b3c2bf;
+  font-size: 12px;
+}
+
+@media (min-width: 901px) {
+  .audience,
+  .about,
+  .services,
+  .experiences,
+  .individual,
+  .proof-section,
+  .approach,
+  .contact {
+    scroll-margin-top: 24px;
+  }
+
+  .about-grid,
+  .approach-grid,
+  .proof-heading,
+  .individual-heading {
+    gap: clamp(36px, 5vw, 72px);
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(380px, .95fr) minmax(520px, 1.05fr);
+  }
+
+  .story-content {
+    min-height: 310px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    gap: 44px;
+  }
+
+  .about-image {
+    width: min(620px, 100%);
+  }
+
+  .story-panel {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .services-heading,
+  .experiences-heading,
+  .individual-heading,
+  .proof-heading {
+    gap: 24px;
+  }
+
+  .services-heading h2,
+  .experiences-heading h2,
+  .individual-heading h2,
+  .proof-heading h2,
+  .approach-grid > h2,
+  .contact h2 {
+    font-size: clamp(40px, 7vw, 58px);
+  }
+}
+
+@media (max-width: 680px) {
+  .ambient-aura span:nth-child(1) {
+    width: 280px;
+  }
+
+  .ambient-aura span:nth-child(2) {
+    width: 340px;
+  }
+
+  .ambient-aura span:nth-child(3) {
+    display: none;
+  }
+
+  .eyebrow {
+    max-width: 72%;
+    font-size: 11px;
+  }
+
+  .section-index {
+    font-size: 10px;
+  }
+
+  .hero-description,
+  .intro-inner > p:last-child,
+  .about-copy p,
+  .story-page p,
+  .services-heading > p,
+  .service-content p,
+  .individual-heading > p:last-child,
+  .individual-card p,
+  .experiences-heading > p,
+  .experience-copy p,
+  .proof-card p,
+  .quote-bottom p,
+  .approach-steps p,
+  .contact-inner > div:first-child > p:last-child {
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .intro-inner > p:last-child {
+    max-width: 100%;
+  }
+
+  .hero-note,
+  .hero-caption,
+  .hero-bottom-label {
+    font-size: 10px;
+  }
+
+  .hero-actions {
+    gap: 18px;
+  }
+
+  .intro-inner h2,
+  .services-heading h2,
+  .experiences-heading h2,
+  .individual-heading h2,
+  .proof-heading h2,
+  .approach-grid > h2,
+  .contact h2,
+  .quote-inner h2 {
+    font-size: clamp(38px, 11.5vw, 52px);
+  }
+
+  .story-tabs {
+    column-gap: 4px;
+  }
+
+  .story-tabs button {
+    min-height: 68px;
+    padding-right: 6px;
+    font-size: 11px;
+  }
+
+  .story-page p {
+    max-width: none;
+  }
+
+  .story-content {
+    min-height: 390px;
+  }
+
+  .story-footer {
+    align-items: center;
+  }
+
+  .story-next {
+    max-width: 210px;
+  }
+
+  .audience-card h3 {
+    font-size: 28px;
+  }
+
+  .service-content h3,
+  .individual-card h3,
+  .proof-card h3,
+  .experience-copy h3 {
+    font-size: 21px;
+  }
+
+  .service-detail,
+  .service-number,
+  .audience-kicker,
+  .audience-result,
+  .experience-topic,
+  .experience-proof-label,
+  .proof-index,
+  .carousel-hint,
+  .carousel-count,
+  .approach-step-count,
+  .section-index {
+    font-size: 10px;
+  }
+
+  .footer-copy,
+  .footer-top,
+  .contact-handle,
+  .contact-location,
+  .contact-links a {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-aura span {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   ACABAMENTO FINAL — ritmo entre seções, contraste e aura sutil
+   Estas regras ficam ao final para unificar os ajustes antigos do arquivo.
+   ========================================================= */
+:root {
+  --section-space: clamp(76px, 9vw, 132px);
+  --surface-text: #eaf2ef;
+  --surface-muted: #b7c9c5;
+  --light-text: #315052;
+  --light-muted: #557073;
+}
+
+/* Evita que títulos, textos e controles sejam reduzidos demais em telas largas. */
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+main > section {
+  scroll-margin-top: 28px;
+}
+
+.audience,
+.services,
+.individual,
+.experiences,
+.proof-section,
+.approach,
+.contact {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Cria profundidade tecnológica sem competir com o conteúdo. */
+.audience::before,
+.services::before,
+.individual::before,
+.proof-section::before,
+.approach::before,
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: clamp(220px, 26vw, 410px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(105, 184, 181, .1);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(105, 184, 181, .13), transparent 32%),
+    radial-gradient(circle at 50% 50%, transparent 51%, rgba(105, 184, 181, .08) 51.5%, transparent 52.5%);
+  filter: blur(1px);
+  opacity: .7;
+  pointer-events: none;
+  animation: sectionAura 18s ease-in-out infinite alternate;
+}
+
+.audience::before { top: 8%; right: -9%; }
+.services::before { bottom: -16%; left: -8%; animation-delay: -5s; }
+.individual::before { top: -15%; right: 4%; animation-delay: -9s; }
+.proof-section::before { right: 8%; bottom: -20%; animation-delay: -3s; }
+.approach::before { top: 2%; left: -9%; animation-delay: -12s; }
+.contact::before { top: -11%; right: 8%; animation-delay: -7s; }
+
+.audience > *,
+.services > *,
+.individual > *,
+.proof-section > *,
+.approach > *,
+.contact > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes sectionAura {
+  from { transform: translate3d(-12px, -8px, 0) rotate(-4deg) scale(.96); opacity: .42; }
+  to { transform: translate3d(20px, 18px, 0) rotate(6deg) scale(1.05); opacity: .75; }
+}
+
+/* Espaços consistentes: a área de desenvolvimento não encosta na de movimento. */
+.audience { padding-block: var(--section-space); }
+.services {
+  margin-block: clamp(56px, 7vw, 96px);
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+.individual { padding-block: var(--section-space); }
+.experiences { margin-block: clamp(64px, 8vw, 112px); }
+.proof-section { margin-top: clamp(56px, 7vw, 96px); padding-block: var(--section-space); }
+.quote-section { margin-top: clamp(64px, 8vw, 112px); }
+.approach { padding-block: var(--section-space); }
+.contact { margin-top: clamp(52px, 7vw, 96px); padding-block: var(--section-space); }
+
+/* Leitura: tons claros nos fundos escuros e tons escuros em cartões claros. */
+.services-heading > p,
+.service-content p,
+.service-footnote,
+.experiences-heading > p,
+.experience-copy p,
+.individual-card p,
+.proof-card p,
+.approach-steps p,
+.contact-inner > div:first-child > p:last-child {
+  color: var(--surface-muted);
+}
+
+.audience-card div > p:not(.audience-kicker) {
+  color: var(--light-muted);
+}
+
+.individual-card h3,
+.audience-card h3 {
+  color: var(--light-text);
+}
+
+.section-index,
+.carousel-hint,
+.carousel-count,
+.approach-step-count,
+.service-detail,
+.audience-kicker,
+.audience-result,
+.experience-topic,
+.experience-proof-label,
+.proof-index {
+  font-size: 12px;
+  letter-spacing: .11em;
+}
+
+.service-content p,
+.audience-card div > p:not(.audience-kicker),
+.individual-card p,
+.experience-copy p,
+.proof-card p,
+.approach-steps p {
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.7;
+}
+
+/* Fotografias ganham moldura, contraste e movimento apenas em dispositivos que aceitam hover. */
+.hero-photo,
+.about-image {
+  isolation: isolate;
+  background: #163034;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .28);
+}
+
+.hero-photo::after,
+.about-image::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(105, 184, 181, .16), transparent 36%, rgba(4, 13, 15, .22));
+  mix-blend-mode: screen;
+}
+
+.hero-photo img,
+.about-image img {
+  position: relative;
+  z-index: 0;
+  filter: saturate(1.06) contrast(1.07) brightness(.94);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
+}
+
+.image-tag,
+.about-photo-index {
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-photo:hover img,
+  .about-image:hover img {
+    transform: scale(1.035);
+    filter: saturate(1.12) contrast(1.08) brightness(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .services { margin-block: 48px; }
+  .experiences { margin-block: 56px; }
+  .individual-heading,
+  .proof-heading { gap: 24px; }
+  .individual-card,
+  .proof-card { min-height: 0; }
+}
+
+@media (max-width: 680px) {
+  :root { --section-space: 72px; }
+
+  .services { margin-block: 32px; }
+  .experiences { margin-block: 40px; }
+  .proof-section,
+  .quote-section,
+  .contact { margin-top: 40px; }
+  .audience::before,
+  .services::before,
+  .individual::before,
+  .proof-section::before,
+  .approach::before,
+  .contact::before { opacity: .42; }
+  .section-index,
+  .carousel-hint,
+  .carousel-count,
+  .approach-step-count,
+  .service-detail,
+  .audience-kicker,
+  .audience-result,
+  .experience-topic,
+  .experience-proof-label,
+  .proof-index { font-size: 10px; }
+  .service-content p,
+  .audience-card div > p:not(.audience-kicker),
+  .individual-card p,
+  .experience-copy p,
+  .proof-card p,
+  .approach-steps p { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience::before,
+  .services::before,
+  .individual::before,
+  .proof-section::before,
+  .approach::before,
+  .contact::before,
+  .hero-photo img,
+  .about-image img { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   REFINO DE LEGIBILIDADE E FOTOS — substitui tons apagados
+   ========================================================= */
+/* Cartões claros precisam de texto escuro; este era o principal ponto de baixo contraste. */
+.individual-card p,
+.individual-card a,
+.individual-card > span {
+  color: #456164;
+}
+
+.individual-card a b,
+.individual-card > span {
+  color: #176f79;
+}
+
+.about-copy p,
+.story-page p { color: #d7e4e0; }
+.about-copy .lead { color: #f5faf8; }
+.service-content p,
+.services-heading > p,
+.service-footnote { color: #d1dfdb; }
+.experiences-heading > p,
+.experience-copy p,
+.proof-card p,
+.proof-note { color: #cad8d4; }
+.approach-steps p { color: #d2dfdb; }
+.contact-inner > div:first-child > p:last-child { color: #d8e5e1; }
+
+/* Nenhuma informação auxiliar fica minúscula: os rótulos agora são legíveis em celular. */
+.hero-client-focus,
+.hero-caption,
+.hero-bottom-label,
+.image-tag,
+.about-photo-index span,
+.section-index,
+.carousel-hint,
+.carousel-count,
+.approach-step-count,
+.service-detail,
+.service-number,
+.audience-kicker,
+.audience-result,
+.experience-topic,
+.experience-proof-label,
+.proof-index,
+.contact-location,
+.footer-copy,
+.footer-top {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.eyebrow { font-size: 12px; }
+.hero-note { font-size: 14px; }
+.story-tabs button { font-size: 13px; }
+
+/* Efeito visível e contínuo nas fotos: uma luz percorre a imagem e um ponto orbital cria profundidade. */
+.hero-photo,
+.about-image {
+  border: 1px solid rgba(140, 218, 210, .34);
+}
+
+.hero-photo { overflow: hidden; }
+.about-image { padding: 0; overflow: visible; }
+.about-image::before { display: none; }
+.about-image img { width: 100%; height: 100%; object-position: center 34%; }
+
+.image-tag,
+.about-photo-index { z-index: 4; }
+
+.photo-motion {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(108deg, transparent 38%, rgba(175, 245, 235, 0) 44%, rgba(175, 245, 235, .36) 50%, rgba(175, 245, 235, 0) 56%, transparent 62%),
+    linear-gradient(180deg, transparent 68%, rgba(4, 16, 18, .28));
+  background-size: 240% 100%, 100% 100%;
+  background-position: 135% 0, 0 0;
+  mix-blend-mode: screen;
+  animation: photoSweep 7s cubic-bezier(.45, .05, .2, 1) infinite;
+}
+
+.photo-motion::before,
+.photo-motion::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.photo-motion::before {
+  top: 14%;
+  left: 12%;
+  width: 10px;
+  height: 10px;
+  background: #c7f2e8;
+  box-shadow: 0 0 0 7px rgba(199, 242, 232, .12), 0 0 24px 8px rgba(105, 184, 181, .34);
+  animation: photoBeacon 3.8s ease-in-out infinite;
+}
+
+.photo-motion::after {
+  right: -30px;
+  bottom: -30px;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(190, 243, 232, .42);
+  box-shadow: inset 0 0 24px rgba(105, 184, 181, .16), 0 0 28px rgba(105, 184, 181, .12);
+  animation: photoOrbit 10s linear infinite;
+}
+
+@keyframes photoSweep {
+  0%, 18% { background-position: 135% 0, 0 0; }
+  56%, 100% { background-position: -45% 0, 0 0; }
+}
+
+@keyframes photoBeacon {
+  0%, 100% { transform: scale(.7); opacity: .5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes photoOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 680px) {
+  .hero-client-focus,
+  .hero-caption,
+  .hero-bottom-label,
+  .image-tag,
+  .about-photo-index span,
+  .section-index,
+  .carousel-hint,
+  .carousel-count,
+  .approach-step-count,
+  .service-detail,
+  .service-number,
+  .audience-kicker,
+  .audience-result,
+  .experience-topic,
+  .experience-proof-label,
+  .proof-index { font-size: 11px; }
+
+  .eyebrow { font-size: 11px; }
+  .hero-note { font-size: 13px; }
+  .photo-motion::after { width: 92px; height: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-motion,
+  .photo-motion::before,
+  .photo-motion::after { animation: none !important; }
+}
+
+.about-image { isolation: isolate; }
+
+.about-slides {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.about-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity .65s ease;
+}
+
+.about-slide.is-active { opacity: 1; }
+
+.about-image .about-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-slide figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 150px;
+  bottom: 28px;
+  left: 28px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
+}
+
+.about-slides::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(5, 16, 17, .72));
+  pointer-events: none;
+}
+
+.story-image-controls {
+  position: absolute;
+  z-index: 5;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: rgba(10, 22, 23, .84);
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+
+.story-image-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+}
+
+.story-image-controls button:hover,
+.story-image-controls button:focus-visible {
+  background: rgba(255, 255, 255, .18);
+}
+
+.story-image-controls button:focus-visible {
+  outline: 2px solid #cbd4c2;
+  outline-offset: 2px;
+}
+
+.story-image-controls > span {
+  min-width: 42px;
+  color: #e4ece9;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .about-slide figcaption {
+    right: 18px;
+    bottom: 72px;
+    left: 18px;
+    max-width: 260px;
+    font-size: 12px;
+  }
+
+  .story-image-controls {
+    right: 12px;
+    bottom: 12px;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-slide { transition: none; }
+}
+
+.hero-stage .hero-photo {
+  top: 12px;
+  right: auto;
+  bottom: 34px;
+  left: clamp(20px, 5.5%, 34px);
+  width: min(72%, 430px);
+  border-radius: 28px 28px 88px 28px;
+}
+
+.hero-stage .hero-photo img { object-position: center 24%; }
+
+.about-slide[data-story-image-slide="2"] img { object-position: center 23%; }
+
+@media (max-width: 680px) {
+  .hero-stage .hero-photo {
+    left: 20px;
+    width: 74%;
+    border-radius: 22px 22px 64px 22px;
+  }
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .88fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.contact-copy {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact h2 {
+  max-width: 620px;
+  margin: 22px 0 18px;
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.08;
+}
+
+.contact-copy > p:last-child {
+  max-width: 50ch;
+  color: #d8e5e1;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-actions {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid rgba(203, 212, 194, .18);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
+  backdrop-filter: blur(14px);
+}
+
+.contact-choices {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 16px;
+  min-height: 122px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.contact-choice:hover {
+  transform: translateY(-2px);
+}
+
+.contact-choice:focus-visible {
+  outline: 3px solid #cbd4c2;
+  outline-offset: 3px;
+}
+
+.contact-choice-primary {
+  color: #17282a;
+  background: #edf4f1;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+}
+
+.contact-choice-primary:hover {
+  background: #fff;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .2);
+}
+
+.contact-choice-secondary {
+  color: #f7faf9;
+  border-color: rgba(220, 240, 235, .24);
+  background: rgba(255, 255, 255, .035);
+}
+
+.contact-choice-secondary:hover {
+  border-color: rgba(136, 200, 195, .62);
+  background: rgba(105, 184, 181, .12);
+}
+
+.contact-choice-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.contact-choice-label {
+  color: #287c7e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.contact-choice-secondary .contact-choice-label {
+  color: #a8d7d1;
+}
+
+.contact-choice strong {
+  font: 700 18px/1.3 var(--font-display);
+}
+
+.contact-choice-description {
+  color: #5a6c6d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.contact-choice-secondary .contact-choice-description {
+  color: #c1d0cd;
+}
+
+.contact-choice-arrow {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1f7a8c;
+  font-size: 18px;
+  transition: transform .2s ease;
+}
+
+.contact-choice:hover .contact-choice-arrow {
+  transform: translate(2px, -2px);
+}
+
+.contact-details {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(203, 212, 194, .18);
+}
+
+.contact-handle {
+  display: grid;
+  gap: 3px;
+  width: fit-content;
+  padding: 0;
+  color: #eff5f3;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.contact-handle strong {
+  color: #a8d7d1;
+  font: 700 15px/1.4 var(--font-display);
+  letter-spacing: .04em;
+}
+
+.contact-location {
+  padding: 0;
+  color: #b8c9c6;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid rgba(203, 212, 194, .24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .045);
+  color: #e2ece9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.contact-links a:hover {
+  border-color: rgba(168, 215, 209, .65);
+  background: rgba(105, 184, 181, .12);
+  color: #a8d7d1;
+}
+
+.contact-links a:focus-visible {
+  outline: 2px solid #cbd4c2;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-copy {
+    max-width: 760px;
+  }
+
+  .contact-actions {
+    width: min(100%, 680px);
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-inner {
+    gap: 24px;
+  }
+
+  .contact-actions {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .contact-choice {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 12px;
+    min-height: 112px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .contact-choice strong {
+    font-size: 16px;
+  }
+
+  .contact-choice-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-links {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-choice,
+  .contact-choice-arrow,
+  .contact-links a {
+    transition: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero-stage .hero-photo {
+    width: min(78%, 500px);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --max: clamp(1360px, 76vw, 1560px);
+    --section-space: clamp(128px, 7vw, 176px);
+  }
+
+  main > section.section-wrap {
+    width: min(var(--max), calc(100% - 9vw));
+  }
+
+  .header {
+    width: min(var(--max), calc(100% - 9vw));
+    height: 120px;
+  }
+
+  .header .nav > a:not(.nav-cta) {
+    font-size: 15px;
+  }
+
+  .header .nav .nav-cta {
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+
+  .hero {
+    min-height: clamp(850px, 48vw, 1120px);
+    gap: clamp(48px, 4vw, 100px);
+  }
+
+  .hero-visual {
+    height: clamp(640px, 34vw, 800px);
+  }
+
+  .hero-stage .hero-photo {
+    top: 20px;
+    bottom: 48px;
+    left: clamp(24px, 5.5%, 48px);
+    width: min(76%, 580px);
+  }
+
+  .hero-title {
+    max-width: 960px;
+    font-size: clamp(72px, 4.8vw, 96px);
+  }
+
+  .hero-description {
+    max-width: 720px;
+    font-size: clamp(20px, 1.25vw, 24px);
+  }
+
+  .hero-note {
+    font-size: 16px;
+  }
+
+  .intro-inner h2 {
+    max-width: none;
+    font-size: clamp(58px, 4.2vw, 88px);
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(500px, .95fr) minmax(650px, 1.05fr);
+    gap: clamp(80px, 6vw, 140px);
+  }
+
+  .about-image {
+    height: clamp(700px, 34vw, 900px);
+  }
+
+  .about-copy h2,
+  .services-heading h2,
+  .experiences-heading h2,
+  .individual-heading h2,
+  .proof-heading h2,
+  .approach-grid > h2,
+  .contact h2 {
+    font-size: clamp(58px, 3.7vw, 86px);
+  }
+
+  .hero-description,
+  .intro-inner > p:last-child,
+  .about-copy p,
+  .story-page p,
+  .services-heading > p,
+  .service-content p,
+  .audience-card div > p:not(.audience-kicker),
+  .individual-heading > p:last-child,
+  .individual-card p,
+  .experiences-heading > p,
+  .experience-copy p,
+  .proof-card p,
+  .quote-bottom p,
+  .approach-steps p,
+  .contact-copy > p:last-child {
+    font-size: clamp(18px, 1vw, 22px);
+    line-height: 1.7;
+  }
+
+  .audience-card h3,
+  .service-content h3,
+  .individual-card h3,
+  .experience-copy h3,
+  .proof-card h3,
+  .approach-steps h3 {
+    font-size: clamp(22px, 1.25vw, 29px);
+  }
+
+  .eyebrow,
+  .section-index {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1599px) {
+  .hero-visual {
+    height: 560px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .hero-stage .hero-photo {
+    width: 80%;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-stage .hero-photo {
+    width: min(82%, 280px);
+  }
+}
+
+@media (max-width: 340px) {
+  body {
+    min-width: 0;
+  }
+
+  .hero-visual {
+    height: 360px;
+  }
+}
+
+@media (min-width: 901px) {
+  .header,
+  main > section.section-wrap {
+    width: min(var(--max), calc(100% - 9vw));
+  }
+
+  .services.section-wrap {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1600px) {
+  .services.section-wrap,
+  .individual.section-wrap,
+  .proof-section.section-wrap {
+    padding-inline: clamp(36px, 4.5vw, 72px);
+  }
+}
+
+@media (max-width: 900px) {
+  .header.is-scrolled .menu-toggle {
+    top: 14px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .header.is-scrolled .menu-arrow {
+    font-size: 0;
+  }
+
+  .header.is-scrolled .menu-arrow::before {
+    content: "+";
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .header.is-scrolled .menu-toggle.active .menu-arrow {
+    transform: rotate(45deg);
+  }
+
+  .header.is-scrolled .nav {
+    counter-reset: nav-step;
+    top: 76px;
+    right: 16px;
+    left: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: min(440px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 94px);
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    border: 1px solid rgba(105, 184, 181, .28);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(24, 43, 44, .98), rgba(11, 24, 25, .98));
+    box-shadow: 0 22px 56px rgba(1, 23, 24, .3);
+    transform: translateY(-10px) scale(.96);
+    transform-origin: top right;
+    white-space: normal;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(105, 184, 181, .45) transparent;
+  }
+
+  .header.is-scrolled .nav.open {
+    transform: translateY(0) scale(1);
+  }
+
+  .header.is-scrolled .nav a:not(.nav-cta) {
+    counter-increment: nav-step;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 9px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 13px;
+    color: #edf3f1;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+
+  .header.is-scrolled .nav a:not(.nav-cta)::before {
+    content: counter(nav-step, decimal-leading-zero);
+    display: grid;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(105, 184, 181, .15);
+    color: #a9d8cd;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .header.is-scrolled .nav a:not(.nav-cta):hover,
+  .header.is-scrolled .nav a:not(.nav-cta):focus-visible {
+    border-color: rgba(105, 184, 181, .38);
+    background: rgba(105, 184, 181, .12);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .header.is-scrolled .nav .nav-cta {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    min-height: 46px;
+    margin: 0;
+    padding: 12px 15px;
+    border-radius: 13px;
+    background: var(--sage);
+    color: var(--deep);
+    font-size: 13px;
+  }
+
+  .header.is-scrolled .nav .nav-cta span {
+    margin-left: 12px;
+  }
+}
+
+.header.is-scrolled .nav,
+.hero-stage .header.is-scrolled .nav {
+  border-color: var(--scrolled-nav-border, rgba(255, 255, 255, .16)) !important;
+  background: var(--scrolled-nav-surface, rgba(15, 25, 26, .94)) !important;
+}
+
+.header.is-scrolled .menu-toggle,
+.header.is-scrolled .menu-toggle.active,
+.hero-stage .header.is-scrolled .menu-toggle,
+.hero-stage .header.is-scrolled .menu-toggle.active {
+  border-color: var(--scrolled-nav-border, rgba(255, 255, 255, .16)) !important;
+  background: var(--scrolled-nav-surface, #172426) !important;
+  color: var(--scrolled-nav-ink, #edf3f1) !important;
+}
+
+.header.is-scrolled .menu-arrow,
+.hero-stage .header.is-scrolled .menu-arrow {
+  color: var(--scrolled-nav-ink, #edf3f1) !important;
+}
+
+.header.is-scrolled .nav a:not(.nav-cta),
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta) {
+  color: var(--scrolled-nav-ink, #edf3f1) !important;
+}
+
+.header.is-scrolled .nav a:not(.nav-cta):hover,
+.header.is-scrolled .nav a:not(.nav-cta):focus-visible,
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta):hover,
+.hero-stage .header.is-scrolled .nav a:not(.nav-cta):focus-visible {
+  color: var(--scrolled-nav-accent, #88c8c3) !important;
+}
+
+@media (max-width: 900px) {
+  .header.is-scrolled .nav a:not(.nav-cta),
+  .hero-stage .header.is-scrolled .nav a:not(.nav-cta) {
+    border-color: var(--scrolled-nav-link-border, rgba(255, 255, 255, .1)) !important;
+    background: var(--scrolled-nav-link-background, rgba(255, 255, 255, .055)) !important;
+  }
+
+  .header.is-scrolled .nav a:not(.nav-cta)::before,
+  .hero-stage .header.is-scrolled .nav a:not(.nav-cta)::before {
+    background: var(--scrolled-nav-badge-background, rgba(105, 184, 181, .18));
+    color: var(--scrolled-nav-badge-ink, #a9d8cd);
+  }
+}
+
+.individual {
+  background: none;
+}
+
+.individual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(31, 122, 140, .07), transparent 24%),
+    linear-gradient(135deg, #eff4ef, #f9faf7);
+  pointer-events: none;
+}
+
+/* Área de público em branco de ponta a ponta, com cartões bem delimitados. */
+.audience {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(0 -100vmax);
+}
+
+.audience .section-heading {
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(1, 40, 42, .14);
+}
+
+.audience-grid {
+  gap: 18px;
+  margin-top: 32px;
+  border: 0;
+}
+
+.audience-card {
+  min-height: 300px;
+  border: 1px solid rgba(1, 40, 42, .14);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #f3f8f6);
+  box-shadow: 0 14px 32px rgba(1, 40, 42, .07);
+}
+
+.audience-card:hover {
+  border-color: rgba(31, 122, 140, .38);
+  background: linear-gradient(145deg, #fff, #e8f3ef);
+  box-shadow: 0 20px 38px rgba(1, 40, 42, .12);
+}
+
+.audience-number,
+.audience-kicker { color: #1f7a8c; }
+
+.audience-card h3 { color: #153d40; }
+.audience-card div > p:not(.audience-kicker) { color: #435f61; }
+.audience-result { color: #153d40; }
+
+.experience-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+}
+
+.experience-card:nth-child(1) .experience-image img { object-position: center 45%; }
+.experience-card:nth-child(2) .experience-image img { object-position: center 30%; }
+.experience-card:nth-child(3) .experience-image img { object-position: 60% 35%; }
+.experience-card:nth-child(4) .experience-image img { object-position: center 28%; }
+.experience-card:nth-child(5) .experience-image img { object-position: center 38%; }
+
+@media (max-width: 680px) {
+  .audience .section-heading { padding-bottom: 20px; }
+  .audience-grid { gap: 12px; margin-top: 24px; }
+  .audience-card { min-height: 0; border-radius: 14px; }
+  .experience-image { min-height: 210px; }
+
+  .services {
+    padding-inline: 20px;
+  }
+
+  .services .section-heading {
+    justify-content: center;
+  }
+
+  .services .section-heading .eyebrow {
+    width: calc(100% - 52px);
+    max-width: none;
+    text-align: center;
+  }
+
+  .services .section-heading .section-index {
+    position: absolute;
+    right: 0;
+  }
+
+  .services-heading {
+    text-align: center;
+  }
+
+  .services-heading h2,
+  .services-heading > p {
+    margin-inline: auto;
+  }
+}
+
+/* =========================================================
+   FOTOS DOS CARDS — Desenvolvimento em Movimento
+   ========================================================= */
+.experience-card .experience-image.experience-proof {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.experience-card .experience-image.experience-proof img.experience-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.03) contrast(1.03);
+  transform: scale(1.005);
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1), filter .5s ease;
+}
+
+.experience-card .experience-image.experience-proof::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(0deg, rgba(10, 22, 24, .82) 0%, rgba(10, 22, 24, .42) 38%, rgba(10, 22, 24, .06) 72%),
+    linear-gradient(35deg, rgba(10, 22, 24, .62) 0%, rgba(10, 22, 24, .18) 46%, transparent 72%);
+  pointer-events: none;
+}
+
+.experience-card .experience-image.experience-proof .experience-proof-value,
+.experience-card .experience-image.experience-proof .experience-proof-label {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 18px rgba(4, 14, 16, .65);
+}
+
+.experience-card.is-active .experience-image.experience-proof img.experience-photo {
+  transform: scale(1.03);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-card:hover .experience-image.experience-proof img.experience-photo {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card .experience-image.experience-proof img.experience-photo {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .services.section-wrap {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 20px;
+  }
+
+  .services .section-heading {
+    position: relative;
+    display: block;
+    padding: 18px 0 17px;
+    text-align: center;
+  }
+
+  .services .section-heading .eyebrow {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+
+  .services .section-heading .section-index {
+    top: 0;
+    right: 0;
+  }
+
+  .services-heading {
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-heading h2 {
+    width: 100%;
+    max-width: 14ch;
+    margin-inline: auto;
+    font-size: clamp(28px, 8.5vw, 36px);
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .services-heading > p {
+    width: 100%;
+    max-width: 36ch;
+    margin-inline: auto;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .service-footnote {
+    max-width: 38ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
