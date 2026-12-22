@@ -69,6 +69,10 @@
           <path class="letter" d="M1787,1333 C1787,1332 1786,1331 1784,1330 C1783,1330 1781,1328 1780,1326 C1779,1323 1778,1318 1778,1257 C1778,1221 1779,1190 1779,1188 C1780,1184 1782,1181 1785,1180 C1786,1179 1787,1178 1787,1177 C1786,1176 1785,1176 1769,1175 C1748,1175 1747,1175 1753,1181 C1756,1183 1757,1186 1758,1188 C1758,1191 1758,1221 1758,1256 C1758,1314 1758,1320 1757,1324 C1756,1327 1754,1329 1752,1330 C1751,1330 1750,1332 1750,1333 C1750,1335 1751,1335 1768,1335 C1786,1335 1787,1335 1787,1333 Z" />
         </g>
       </svg>
+      <div class="intro__brand" id="introBrand" aria-label="Paula Petroli — Líderes preparados. Equipes que resolvem.">
+        <span class="intro__name">PAULA PETROLI</span>
+        <span class="intro__tagline">Líderes preparados. Equipes que resolvem.</span>
+      </div>
     </div>
 
     <button class="intro__skip" id="skipIntro" type="button" aria-label="Pular animação de abertura">Pular</button>
@@ -149,7 +153,7 @@
           </h1>
 
           <p class="hero-description">
-            Desenvolvo líderes e equipes para superar desafios de gestão, melhorar a atuação profissional e transformar dificuldades em resultados concretos para o seu negócio.
+            Desenvolvo líderes e equipes para superar desafios de liderança, melhorar a atuação profissional e transformar dificuldades em resultados concretos para o seu negócio.
           </p>
 
           <div class="hero-actions">
@@ -182,10 +186,16 @@
             <span>COM DIREÇÃO</span>
           </div>
 
-          <div class="hero-caption">
-            <span>ITAPIRA / SP</span>
-            <i></i>
-            <span>EMPRESAS • LÍDERES</span>
+          <div class="hero-caption" aria-label="Informações de atendimento">
+            <div class="hero-caption-row">
+              <span>ITAPIRA / SP <b aria-hidden="true">·</b> REGIÃO</span>
+              <i aria-hidden="true"></i>
+              <span>EMPRESAS <b aria-hidden="true">•</b> LÍDERES</span>
+            </div>
+            <div class="hero-caption-row hero-caption-row-sub">
+              <span class="hero-caption-dot" aria-hidden="true"></span>
+              <span>ATENDIMENTO ON-LINE E PRESENCIAL</span>
+            </div>
           </div>
 
           <div class="hero-orbit"></div>
@@ -280,11 +290,13 @@
               </article>
 
               <article class="story-page" id="story-2" role="tabpanel" aria-labelledby="story-tab-2" data-story-page="1" hidden>
-                <p>Buscando aprimorar minha liderança, me especializei em Coaching Criacional e Master Coaching pelo IGT e, em outubro de 2025, realizei minha transição de carreira. Desde então, atuo no desenvolvimento de líderes e coordenadores, levando conhecimento e estratégias a empresas de diferentes segmentos. No primeiro ano como coach de liderança, recebi do IGT o reconhecimento Coach Hero e participei como palestrante no ULTIMATE, no Profissão Coach ao Vivo, no GRUM e em SIPATs; o Profissão Coach ao Vivo reúne públicos de 600 a 800 pessoas.</p>
+                <p>Buscando aprimorar minha liderança, me especializei em Coaching Criacional e Master Coaching pelo IGT e, em outubro de 2025, realizei minha transição de carreira. Desde então, atuo no desenvolvimento de líderes e coordenadores, levando conhecimento e estratégias a empresas de diferentes segmentos.</p>
+                <p class="about-credentials">No primeiro ano como coach de liderança, recebi do IGT o reconhecimento de Coach Hero e participei como palestrante no ULTIMATE, no Profissão Coach ao Vivo e em eventos de liderança. Paula fechou contratos corporativos anuais e semestrais, que permanecem ativos até hoje.</p>
               </article>
 
               <article class="story-page" id="story-3" role="tabpanel" aria-labelledby="story-tab-3" data-story-page="2" hidden>
-                <p>Hoje, meu propósito é transformar experiências em conhecimento, ajudando empresas a desenvolverem suas lideranças, potencializarem pessoas e alcançarem resultados por meio de uma gestão mais consciente e eficiente.</p>
+                <p>Ao longo dessa trajetória, acompanhei de perto profissionais tecnicamente competentes assumirem posições de liderança e se depararem com um novo desafio: deixar de ser apenas quem executa e resolve para se tornar quem direciona, desenvolve, acompanha e fortalece a autonomia da equipe.</p>
+                <p>Hoje uno experiência real de gestão, desenvolvimento humano e estratégia para apoiar líderes e empresas na construção de equipes mais responsáveis, autônomas e capazes de sustentar resultados.</p>
               </article>
             </div>
 
@@ -311,45 +323,67 @@
           <span class="section-index">CENAS REAIS / RESULTADO ESPERADO</span>
         </div>
 
-        <div class="audience-grid">
-          <article class="audience-card">
-            <span class="audience-number">01</span>
-            <div>
+        <div class="audience-grid audience-stream" data-audience-stream>
+          <span class="audience-rail-progress" aria-hidden="true"></span>
+
+          <article class="audience-card audience-row" data-audience-row>
+            <div class="audience-node" aria-hidden="true">
+              <span class="audience-number">01</span>
+            </div>
+            <div class="audience-head">
               <p class="audience-kicker">DONO OU DIRETOR</p>
               <h3>“Tudo volta para mim.”</h3>
-              <p>A empresa cresceu mais rápido que a liderança. As pessoas não fazem o que precisa ser feito e o setor não sustenta o ritmo das vendas.</p>
-              <span class="audience-result">QUERO: líder que assume o próprio papel.</span>
             </div>
+            <p class="audience-text">A empresa cresceu mais rápido que a liderança. As pessoas não fazem o que precisa ser feito e o setor não sustenta o ritmo das vendas.</p>
+            <a class="audience-outcome" href="#contato">
+              <span class="audience-result">QUERO: líder que assume o próprio papel.</span>
+              <span class="audience-signal-arrow" aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="audience-card">
-            <span class="audience-number">02</span>
-            <div>
+          <article class="audience-card audience-row" data-audience-row>
+            <div class="audience-node" aria-hidden="true">
+              <span class="audience-number">02</span>
+            </div>
+            <div class="audience-head">
               <p class="audience-kicker">RH</p>
               <h3>“Tudo cai nas minhas costas.”</h3>
-              <p>O líder não exerce o papel, joga demandas para o RH e evita feedback ou cobrança. A equipe perde direção e o dono vira a rota alternativa.</p>
-              <span class="audience-result">QUERO: argumentos para alinhar a diretoria.</span>
             </div>
+            <p class="audience-text">O líder não exerce o papel, joga demandas para o RH e evita feedback ou cobrança. A equipe perde direção e o dono vira a rota alternativa.</p>
+            <a class="audience-outcome" href="#contato">
+              <span class="audience-result">QUERO: argumentos para alinhar a diretoria.</span>
+              <span class="audience-signal-arrow" aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="audience-card">
-            <span class="audience-number">03</span>
-            <div>
+          <article class="audience-card audience-row" data-audience-row>
+            <div class="audience-node" aria-hidden="true">
+              <span class="audience-number">03</span>
+            </div>
+            <div class="audience-head">
               <p class="audience-kicker">LÍDER OU PROFISSIONAL</p>
               <h3>“Só apaguei incêndio.”</h3>
-              <p>Você centraliza, adia conversas difíceis e sente o peso nas costas. Parte do dia resolve urgências; quase nenhuma muda o modo de liderar.</p>
-              <span class="audience-result">QUERO: mais leveza e uma equipe que resolve.</span>
             </div>
+            <p class="audience-text">Você centraliza, adia conversas difíceis e sente o peso nas costas. Parte do dia resolve urgências; quase nenhuma muda o modo de liderar.</p>
+            <a class="audience-outcome" href="#contato">
+              <span class="audience-result">QUERO: mais leveza e uma equipe que resolve.</span>
+              <span class="audience-signal-arrow" aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="audience-card">
-            <span class="audience-number">04</span>
-            <div>
+          <article class="audience-card audience-row" data-audience-row>
+            <div class="audience-node" aria-hidden="true">
+              <span class="audience-number">04</span>
+            </div>
+            <div class="audience-head">
               <p class="audience-kicker">MOMENTO DE DECISÃO</p>
               <h3>“Quero mais coragem.”</h3>
-              <p>Promovido sem preparo ou perdido no automático, você precisa de clareza para se posicionar e decidir o próximo passo da carreira.</p>
-              <span class="audience-result">QUERO: segurança sem perder minha identidade.</span>
             </div>
+            <p class="audience-text">Promovido sem preparo ou perdido no automático, você precisa de clareza para se posicionar e decidir o próximo passo da carreira.</p>
+            <a class="audience-outcome" href="#contato">
+              <span class="audience-result">QUERO: segurança sem perder minha identidade.</span>
+              <span class="audience-signal-arrow" aria-hidden="true">→</span>
+            </a>
           </article>
         </div>
       </section>
@@ -389,7 +423,7 @@
               <h3>Programa de Desenvolvimento de Líderes</h3>
 
               <p>
-                Um programa de 6 meses com metas definidas com a diretoria, devolutiva de perfil, encontros individuais semanais e depois quinzenais, encontros em grupo, relatórios de evolução e apresentação final de resultados.
+                Um programa desenhado a partir do momento da sua empresa. Começa com metas definidas com a direção da empresa e o RH e acompanha cada líder até que a mudança apareça na rotina da equipe e nos resultados do negócio.
               </p>
 
               <span class="service-detail">
@@ -408,7 +442,7 @@
               <h3>Diagnóstico de Alinhamento da Liderança</h3>
 
               <p>
-                Avalia se o que a diretoria espera está alinhado ao que os líderes entendem como responsabilidade: papel, reuniões, indicadores, processos, autonomia, gestão da equipe, visão do negócio e maturidade da função.
+                Avalia se o que a direção da empresa e o RH esperam está alinhado ao que os líderes entendem como responsabilidade: papel, reuniões, indicadores, processos, autonomia, liderança da equipe, visão do negócio e maturidade da função.
               </p>
 
               <span class="service-detail">
@@ -427,7 +461,7 @@
               <h3>Treinamentos Corporativos e In Company</h3>
 
               <p>
-                Treinamentos personalizados para empresas, com turmas de até 10 líderes. O conteúdo aborda desafios reais do ambiente corporativo e desenvolve competências essenciais para uma gestão mais eficiente.
+                Treinamentos personalizados para empresas, com turmas de até 10 líderes. O conteúdo aborda desafios reais do ambiente corporativo e desenvolve competências essenciais para uma liderança mais eficiente.
               </p>
 
               <span class="service-detail">
@@ -476,27 +510,126 @@
           <p>Experiências de desenvolvimento individual para compreender desafios, fortalecer habilidades e evoluir na vida pessoal e profissional.</p>
         </div>
 
-        <div class="individual-grid">
-          <article class="individual-card">
-            <span>01</span>
-            <h3>Sessão de Clareza</h3>
-            <p>Uma primeira conversa para compreender onde você está, identificar onde deseja chegar e definir o primeiro passo possível.</p>
-            <a href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20uma%20Sess%C3%A3o%20de%20Clareza." target="_blank" rel="noopener noreferrer">Quero mais clareza <b>↗</b></a>
-          </article>
+        <div class="individual-console" data-individual-console style="--active-index: 0;">
+          <div class="ind-rail" role="tablist" aria-label="Experiências de desenvolvimento individual">
+            <span class="ind-rail-indicator" aria-hidden="true"></span>
 
-          <article class="individual-card">
-            <span>02</span>
-            <h3>Coaching de Liderança</h3>
-            <p>Um processo individual de oito sessões, com metas definidas no início e acompanhamento entre os encontros para desenvolver comportamentos e fortalecer sua atuação.</p>
-            <a href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20Coaching%20de%20Lideran%C3%A7a." target="_blank" rel="noopener noreferrer">Quero conversar <b>↗</b></a>
-          </article>
+            <button type="button" class="ind-tab is-active" role="tab" aria-selected="true" aria-controls="ind-panel-1" id="ind-tab-1" data-ind-tab="0">
+              <span class="ind-tab-index">01</span>
+              <span class="ind-tab-meta">
+                <small>PONTO DE PARTIDA</small>
+                <strong>Sessão de Clareza</strong>
+              </span>
+              <span class="ind-tab-arrow" aria-hidden="true">→</span>
+            </button>
 
-          <article class="individual-card">
-            <span>03</span>
-            <h3>Devolutiva de Matriz Humana</h3>
-            <p>Uma análise do seu perfil em quatro dimensões: como você age, por que age, o que pode sabotar seu desenvolvimento e o que impulsiona suas escolhas.</p>
-            <a href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20a%20Devolutiva%20de%20Matriz%20Humana." target="_blank" rel="noopener noreferrer">Conhecer meu perfil <b>↗</b></a>
-          </article>
+            <button type="button" class="ind-tab" role="tab" aria-selected="false" aria-controls="ind-panel-2" id="ind-tab-2" data-ind-tab="1" tabindex="-1">
+              <span class="ind-tab-index">02</span>
+              <span class="ind-tab-meta">
+                <small>PROCESSO • 8 SESSÕES</small>
+                <strong>Coaching de Liderança</strong>
+              </span>
+              <span class="ind-tab-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="ind-tab" role="tab" aria-selected="false" aria-controls="ind-panel-3" id="ind-tab-3" data-ind-tab="2" tabindex="-1">
+              <span class="ind-tab-index">03</span>
+              <span class="ind-tab-meta">
+                <small>ANÁLISE • 4 DIMENSÕES</small>
+                <strong>Devolutiva de Matriz Humana</strong>
+              </span>
+              <span class="ind-tab-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="ind-stage" data-ind-stage>
+            <span class="ind-corner ind-corner-tl" aria-hidden="true"></span>
+            <span class="ind-corner ind-corner-tr" aria-hidden="true"></span>
+            <span class="ind-corner ind-corner-bl" aria-hidden="true"></span>
+            <span class="ind-corner ind-corner-br" aria-hidden="true"></span>
+
+            <div class="ind-stage-bar">
+              <span class="ind-stage-counter"><b data-ind-current>01</b> / 03</span>
+              <div class="ind-stage-meter" aria-hidden="true"><span data-ind-meter></span></div>
+              <div class="ind-stage-nav">
+                <button type="button" class="ind-nav-btn" data-ind-prev aria-label="Experiência anterior">←</button>
+                <button type="button" class="ind-nav-btn" data-ind-next aria-label="Próxima experiência">→</button>
+              </div>
+            </div>
+
+            <div class="ind-panels">
+              <article class="ind-panel is-active" id="ind-panel-1" role="tabpanel" aria-labelledby="ind-tab-1" data-ind-panel="0">
+                <div class="ind-visual ind-visual-clareza" aria-hidden="true">
+                  <div class="ind-clareza-track">
+                    <span class="ind-point ind-point-a"><i></i><b>Onde está</b></span>
+                    <span class="ind-beam"><span class="ind-beam-pulse"></span></span>
+                    <span class="ind-point ind-point-b"><i></i><b>Primeiro passo</b></span>
+                  </div>
+                </div>
+                <div class="ind-copy">
+                  <span class="ind-chip">01 • DIAGNÓSTICO INICIAL</span>
+                  <h3>Sessão de Clareza</h3>
+                  <p>Uma primeira conversa para compreender onde você está, identificar onde deseja chegar e definir o primeiro passo possível.</p>
+                  <div class="ind-footer">
+                    <a class="ind-cta" href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20uma%20Sess%C3%A3o%20de%20Clareza." target="_blank" rel="noopener noreferrer">
+                      <span>Quero mais clareza</span>
+                      <b>↗</b>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ind-panel" id="ind-panel-2" role="tabpanel" aria-labelledby="ind-tab-2" data-ind-panel="1" hidden>
+                <div class="ind-visual ind-visual-coaching" aria-hidden="true">
+                  <div class="ind-sessions-grid">
+                    <span style="--s:0">01</span>
+                    <span style="--s:1">02</span>
+                    <span style="--s:2">03</span>
+                    <span style="--s:3">04</span>
+                    <span style="--s:4">05</span>
+                    <span style="--s:5">06</span>
+                    <span style="--s:6">07</span>
+                    <span style="--s:7">08</span>
+                  </div>
+                  <span class="ind-visual-caption">8 sessões • metas &amp; acompanhamento contínuo</span>
+                </div>
+                <div class="ind-copy">
+                  <span class="ind-chip">02 • EVOLUÇÃO ACOMPANHADA</span>
+                  <h3>Coaching de Liderança</h3>
+                  <p>Um processo individual de oito sessões, com metas definidas no início e acompanhamento entre os encontros para desenvolver comportamentos e fortalecer sua atuação.</p>
+                  <div class="ind-footer">
+                    <a class="ind-cta" href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20Coaching%20de%20Lideran%C3%A7a." target="_blank" rel="noopener noreferrer">
+                      <span>Quero conversar</span>
+                      <b>↗</b>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ind-panel" id="ind-panel-3" role="tabpanel" aria-labelledby="ind-tab-3" data-ind-panel="2" hidden>
+                <div class="ind-visual ind-visual-matriz" aria-hidden="true">
+                  <div class="ind-matrix-grid">
+                    <span><small>01</small>Como você age</span>
+                    <span><small>02</small>Por que age</span>
+                    <span><small>03</small>O que sabota</span>
+                    <span><small>04</small>O que impulsiona</span>
+                  </div>
+                  <span class="ind-matrix-core"></span>
+                </div>
+                <div class="ind-copy">
+                  <span class="ind-chip">03 • PERFIL COMPORTAMENTAL</span>
+                  <h3>Devolutiva de Matriz Humana</h3>
+                  <p>Uma análise do seu perfil em quatro dimensões: como você age, por que age, o que pode sabotar seu desenvolvimento e o que impulsiona suas escolhas.</p>
+                  <div class="ind-footer">
+                    <a class="ind-cta" href="https://wa.me/5519996760781?text=Ol%C3%A1%2C%20Paula!%20Quero%20conversar%20sobre%20a%20Devolutiva%20de%20Matriz%20Humana." target="_blank" rel="noopener noreferrer">
+                      <span>Conhecer meu perfil</span>
+                      <b>↗</b>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 

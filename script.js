@@ -926,7 +926,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Anima os conteúdos quando entram na tela e aplica efeitos ligados à rolagem.
     if (window.ScrollTrigger) {
       gsap.utils.toArray(
-        ".intro-inner > *, .section-heading, .audience-card, .about-image, .career-milestones li, .services-heading > *, .service-footnote, .individual-heading > *, .individual-card, .experiences-heading > *, .experience-card, .carousel-toolbar, .carousel-progress, .proof-heading > *, .proof-card, .proof-note, .approach-grid > *, .approach-steps > *, .quote-inner > *, .contact-inner > *, .contact-choice, .contact-details > *, .contact-links > *"
+        ".intro-inner > *, .section-heading, .audience-card, .about-image, .career-milestones li, .services-heading > *, .service-footnote, .individual-heading > *, .individual-console, .experiences-heading > *, .experience-card, .carousel-toolbar, .carousel-progress, .proof-heading > *, .proof-card, .proof-note, .approach-grid > *, .approach-steps > *, .quote-inner > *, .contact-inner > *, .contact-choice, .contact-details > *, .contact-links > *"
       ).forEach((element) => {
         gsap.from(element, {
           y: 18,
@@ -1061,4 +1061,165 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Sem tela de introdução animada, inicia os efeitos assim que o documento está pronto.
   if (!hasAnimatedIntro) startPageAnimations();
+
+  // Console interativo da seção Desenvolvimento Individual.
+  const individualConsole = document.querySelector("[data-individual-console]");
+  if (individualConsole) {
+    const tabs = Array.from(individualConsole.querySelectorAll("[data-ind-tab]"));
+    const panels = Array.from(individualConsole.querySelectorAll("[data-ind-panel]"));
+    const counter = individualConsole.querySelector("[data-ind-current]");
+    const meter = individualConsole.querySelector("[data-ind-meter]");
+    const prevBtn = individualConsole.querySelector("[data-ind-prev]");
+    const nextBtn = individualConsole.querySelector("[data-ind-next]");
+    const stage = individualConsole.querySelector("[data-ind-stage]");
+    let currentIndex = 0;
+
+    const updateIndicator = () => {
+      const activeTab = tabs[currentIndex];
+      if (!activeTab) return;
+      if (window.matchMedia("(max-width: 1020px)").matches) {
+        individualConsole.style.setProperty("--indicator-left", `${activeTab.offsetLeft}px`);
+        individualConsole.style.setProperty("--indicator-width", `${activeTab.offsetWidth}px`);
+      } else {
+        individualConsole.style.setProperty("--indicator-top", `${activeTab.offsetTop}px`);
+        individualConsole.style.setProperty("--indicator-height", `${activeTab.offsetHeight}px`);
+      }
+    };
+
+    const activateTab = (nextIndex, focusTab = false) => {
+      const total = tabs.length;
+      currentIndex = (nextIndex + total) % total;
+      individualConsole.style.setProperty("--active-index", String(currentIndex));
+
+      tabs.forEach((tab, index) => {
+        const isActive = index === currentIndex;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel, index) => {
+        const isActive = index === currentIndex;
+        panel.classList.toggle("is-active", isActive);
+        panel.hidden = !isActive;
+      });
+
+      if (counter) counter.textContent = String(currentIndex + 1).padStart(2, "0");
+      if (meter) meter.style.transform = `scaleX(${(currentIndex + 1) / total})`;
+      updateIndicator();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(index));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          event.preventDefault();
+          activateTab(index + 1, true);
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          activateTab(index - 1, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          activateTab(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          activateTab(tabs.length - 1, true);
+        }
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => activateTab(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => activateTab(currentIndex + 1));
+
+    if (stage && canHover) {
+      stage.addEventListener("pointermove", (event) => {
+        const rect = stage.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        stage.style.setProperty("--stage-x", `${x.toFixed(1)}%`);
+        stage.style.setProperty("--stage-y", `${y.toFixed(1)}%`);
+      });
+    }
+
+    activateTab(0);
+    window.addEventListener("resize", updateIndicator, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateIndicator);
+    }
+  }
+
+  // Trilho diagnóstico da seção Quando a Liderança Não Acompanha (acionado pelo cursor).
+  const audienceStream = document.querySelector("[data-audience-stream]");
+  if (audienceStream) {
+    const rows = Array.from(audienceStream.querySelectorAll("[data-audience-row]"));
+    const nodes = rows.map((row) => row.querySelector(".audience-node"));
+    let activeIndex = -1;
+    let centers = [];
+    let firstCenter = 0;
+
+    const measureRail = () => {
+      if (!rows.length || !nodes.every(Boolean)) return;
+
+      const streamRect = audienceStream.getBoundingClientRect();
+      centers = nodes.map((node) => {
+        const r = node.getBoundingClientRect();
+        return r.top - streamRect.top + r.height / 2;
+      });
+
+      firstCenter = centers[0];
+      const lastCenter = centers[centers.length - 1];
+      const totalSpan = Math.max(lastCenter - firstCenter, 0);
+
+      audienceStream.style.setProperty("--rail-top", `${firstCenter.toFixed(1)}px`);
+      audienceStream.style.setProperty("--rail-height", `${totalSpan.toFixed(1)}px`);
+
+      const fillHeight = activeIndex >= 0 ? Math.max(0, centers[activeIndex] - firstCenter) : 0;
+      audienceStream.style.setProperty("--rail-fill", `${fillHeight.toFixed(1)}px`);
+    };
+
+    const setActiveRow = (index) => {
+      activeIndex = index;
+      const fillHeight = activeIndex >= 0 && centers[activeIndex] !== undefined
+        ? Math.max(0, centers[activeIndex] - firstCenter)
+        : 0;
+      audienceStream.style.setProperty("--rail-fill", `${fillHeight.toFixed(1)}px`);
+
+      rows.forEach((row, idx) => {
+        const isPassed = activeIndex >= 0 && idx < activeIndex;
+        const isCurrent = idx === activeIndex;
+        row.classList.toggle("is-passed", isPassed);
+        row.classList.toggle("is-current", isCurrent);
+        row.classList.toggle("is-focused", isCurrent);
+      });
+    };
+
+    rows.forEach((row, index) => {
+      row.addEventListener("pointerenter", () => setActiveRow(index));
+      row.addEventListener("focusin", () => setActiveRow(index));
+      row.addEventListener("click", () => setActiveRow(index));
+
+      if (canHover) {
+        row.addEventListener("pointermove", (event) => {
+          const rect = row.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          row.style.setProperty("--row-x", `${x.toFixed(1)}%`);
+        });
+      }
+    });
+
+    audienceStream.addEventListener("pointerleave", () => setActiveRow(-1));
+    audienceStream.addEventListener("focusout", (event) => {
+      if (!audienceStream.contains(event.relatedTarget)) {
+        setActiveRow(-1);
+      }
+    });
+
+    measureRail();
+    setActiveRow(-1);
+    window.addEventListener("resize", measureRail, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureRail);
+    }
+  }
 });

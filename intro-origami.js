@@ -7,6 +7,7 @@
     const svg = $("logoSvg");
     const mountain = svg.querySelectorAll(".eagle");
     const name = $("introName");
+    const introBrand = $("introBrand");
     const skipButton = $("skipIntro");
     const nameBounds = name.getBBox();
     const viewBox = svg.viewBox.baseVal;
@@ -16,6 +17,8 @@
     const centerY = viewBox.y + viewBox.height / 2;
     const shine = createNameShine(svg, name, nameBounds);
     gsap.set(name, { svgOrigin: `${nameCenterX} ${nameCenterY}` });
+    gsap.set(name, { autoAlpha: 0 });
+    gsap.set(introBrand, { autoAlpha: 0 });
     gsap.set(skipButton, { autoAlpha: 0 });
 
     const timeline = gsap.timeline({ onComplete });
@@ -25,23 +28,18 @@
       .to(skipButton, { autoAlpha: 1, duration: 0.3 }, "<0.35")
       .addLabel("mountainSweep", "+=0.08")
       .to(mountain, { y: 640, autoAlpha: 0, duration: 0.78, ease: "power2.in" }, "mountainSweep")
-      .to(name, {
-        x: centerX - nameCenterX,
-        y: centerY - nameCenterY,
-        scale: 1.14,
-        duration: 0.68,
-        ease: "power3.inOut",
-      }, "mountainSweep+=0.08")
-      .set(shine.overlay, { opacity: 1 }, "mountainSweep+=0.78")
-      .to(shine.position, {
-        x: shine.endX,
-        duration: 0.95,
-        ease: "sine.inOut",
-        onUpdate: shine.updateGradient,
-      })
-      .to(shine.overlay, { opacity: 0, duration: 0.12, ease: "power1.out" }, "<0.82")
+      .fromTo(introBrand,
+        { y: 26, scale: .96, autoAlpha: 0 },
+        { y: 0, scale: 1, autoAlpha: 1, duration: 0.72, ease: "power3.out" },
+        "mountainSweep+=0.34")
+      .from(introBrand.querySelector(".intro__tagline"), {
+        y: 10,
+        opacity: 0,
+        duration: 0.48,
+        ease: "power2.out",
+      }, "mountainSweep+=0.72")
       .addLabel("reveal", "+=0.08")
-      .to(intro, { yPercent: 100, duration: 0.62, ease: "power2.in" }, "reveal")
+      .to(intro, { yPercent: -100, duration: 0.62, ease: "power2.in" }, "reveal")
       .to(skipButton, { autoAlpha: 0, duration: 0.2 }, "reveal");
 
     skipButton.addEventListener("click", () => timeline.progress(1), { once: true });
