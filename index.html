@@ -15,10 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Carrega as famílias tipográficas usadas pelo layout. -->
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
   <!-- Release 2026-12-22: força o carregamento da versão atual publicada. -->
-  <link rel="stylesheet" href="style.css?v=20261222-2">
+  <link rel="stylesheet" href="style.css?v=20261223-8">
 </head>
 
 <body class="is-intro">
@@ -71,8 +71,8 @@
         </g>
       </svg>
       <div class="intro__brand" id="introBrand" aria-label="Paula Petroli — Líderes preparados. Equipes que resolvem.">
-        <span class="intro__name">PAULA PETROLI</span>
-        <span class="intro__tagline">Líderes preparados. Equipes que resolvem.</span>
+        <span class="intro__name">PAULA P<span class="intro__e">E</span>TROLI</span>
+        <span class="intro__tagline" aria-label="Líderes preparados. Equipes que resolvem."><span class="intro__tagline-text"></span><span class="intro__cursor" aria-hidden="true"></span></span>
       </div>
     </div>
 
@@ -106,6 +106,17 @@
     <div class="hero-stage">
       <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="hero-tech-atmosphere" aria-hidden="true">
+        <span class="tech-aura tech-aura--teal"></span>
+        <span class="tech-aura tech-aura--violet"></span>
+        <span class="tech-aura tech-aura--amber"></span>
+        <span class="tech-halo tech-halo--one"></span>
+        <span class="tech-halo tech-halo--two"></span>
+        <span class="tech-scan"></span>
+        <span class="tech-pulse tech-pulse--one"></span>
+        <span class="tech-pulse tech-pulse--two"></span>
+        <span class="tech-pulse tech-pulse--three"></span>
+      </div>
 
       <!-- Cabeçalho com a marca, o botão do menu e os links para as seções. -->
       <header class="header" id="top">
@@ -527,7 +538,7 @@
             <button type="button" class="ind-tab" role="tab" aria-selected="false" aria-controls="ind-panel-2" id="ind-tab-2" data-ind-tab="1" tabindex="-1">
               <span class="ind-tab-index">02</span>
               <span class="ind-tab-meta">
-                <small>PROCESSO • 8 SESSÕES</small>
+                <small>PROCESSO • ATÉ 8 SESSÕES</small>
                 <strong>Coaching de Liderança</strong>
               </span>
               <span class="ind-tab-arrow" aria-hidden="true">→</span>
@@ -592,7 +603,7 @@
                     <span style="--s:6">07</span>
                     <span style="--s:7">08</span>
                   </div>
-                  <span class="ind-visual-caption">8 sessões • metas &amp; acompanhamento contínuo</span>
+                  <span class="ind-visual-caption">Até 8 sessões • metas &amp; acompanhamento contínuo</span>
                 </div>
                 <div class="ind-copy">
                   <span class="ind-chip">02 • EVOLUÇÃO ACOMPANHADA</span>
@@ -747,7 +758,7 @@
         </a>
 
         <span class="footer-copy">
-          © <span id="year"></span> Paula Petroli. Habillidad Treinamentos e Desenvolvimento.
+          © <span id="year"></span> Paula Petroli.
         </span>
 
         <a class="footer-top" href="#top">
@@ -766,8 +777,7 @@
   <!-- GSAP e plugins usados na abertura e nas animações de rolagem. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="intro-origami.js?v=20261222-2"></script>
-  <script src="script.js?v=20261222-2"></script>
+  <script src="script.js?v=20261223-3"></script>
 
 </body>
 

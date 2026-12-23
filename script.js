@@ -1,3 +1,106 @@
+// Animação da marca usada na abertura do site.
+(() => {
+  function startLogoIntro({ onComplete }) {
+    const $ = (id) => document.getElementById(id);
+    const gsap = window.gsap;
+    const intro = $("intro");
+    const logo = $("introLogo");
+    const svg = $("logoSvg");
+    const mountain = svg.querySelectorAll(".eagle");
+    const name = $("introName");
+    const introBrand = $("introBrand");
+    const tagline = introBrand.querySelector(".intro__tagline");
+    const taglineText = introBrand.querySelector(".intro__tagline-text");
+    const cursor = introBrand.querySelector(".intro__cursor");
+    const skipButton = $("skipIntro");
+    const nameBounds = name.getBBox();
+    const nameCenterX = nameBounds.x + nameBounds.width / 2;
+    const nameCenterY = nameBounds.y + nameBounds.height / 2;
+
+    createNameShine(svg, name, nameBounds);
+    gsap.set(name, { svgOrigin: `${nameCenterX} ${nameCenterY}`, autoAlpha: 0 });
+    gsap.set(introBrand, { autoAlpha: 0 });
+    gsap.set(skipButton, { autoAlpha: 0 });
+    taglineText.textContent = "";
+    gsap.set(cursor, { autoAlpha: 0 });
+
+    const fullTagline = tagline.getAttribute("aria-label") || "Líderes preparados. Equipes que resolvem.";
+    const typeTagline = () => {
+      const typing = gsap.timeline();
+      typing.set(cursor, { autoAlpha: 1 });
+      Array.from(fullTagline).forEach((character, index) => {
+        typing.call(() => { taglineText.textContent += character; }, null, index * .052);
+      });
+      return typing.to(cursor, { autoAlpha: 0, duration: .24 }, "+=.18");
+    };
+
+    const timeline = gsap.timeline({ onComplete });
+    timeline
+      .set(logo, { visibility: "visible" })
+      .from(logo, { y: -window.innerHeight, duration: .72, ease: "expo.out" })
+      .to(skipButton, { autoAlpha: 1, duration: .3 }, "<.35")
+      .addLabel("mountainSweep", "+=.08")
+      .to(mountain, { y: 640, autoAlpha: 0, duration: .78, ease: "power2.in" }, "mountainSweep")
+      .fromTo(introBrand, { y: 26, scale: .96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .72, ease: "power3.out" }, "mountainSweep+=.34")
+      .add(typeTagline(), "mountainSweep+=.9")
+      .addLabel("lift", "+=.38")
+      .to([logo, introBrand], { y: -window.innerHeight * .34, autoAlpha: 0, duration: .62, ease: "power3.in" }, "lift")
+      .to(skipButton, { autoAlpha: 0, duration: .2 }, "lift")
+      .addLabel("reveal", ">")
+      .to(intro, { yPercent: -100, duration: .62, ease: "power2.in" }, "reveal");
+
+    skipButton.addEventListener("click", () => timeline.progress(1), { once: true });
+  }
+
+  function createNameShine(svg, name, bounds) {
+    const namespace = svg.namespaceURI;
+    let defs = svg.querySelector("defs");
+    if (!defs) {
+      defs = document.createElementNS(namespace, "defs");
+      svg.insertBefore(defs, svg.firstChild);
+    }
+
+    const gradient = document.createElementNS(namespace, "linearGradient");
+    gradient.id = "introNameShineGradient";
+    gradient.setAttribute("gradientUnits", "userSpaceOnUse");
+    const gradientWidth = bounds.width * 1.6;
+    const gradientHeight = gradientWidth * Math.tan((18 * Math.PI) / 180);
+    const gradientCenterY = bounds.y + bounds.height / 2;
+    gradient.setAttribute("y1", gradientCenterY - gradientHeight / 2);
+    gradient.setAttribute("y2", gradientCenterY + gradientHeight / 2);
+    [["0%", 0], ["40%", 0], ["45%", .12], ["48%", .55], ["50%", 1], ["52%", .55], ["55%", .12], ["60%", 0], ["100%", 0]].forEach(([offset, opacity]) => {
+      const stop = document.createElementNS(namespace, "stop");
+      stop.setAttribute("offset", offset);
+      stop.setAttribute("stop-color", "#aff5eb");
+      stop.setAttribute("stop-opacity", opacity);
+      gradient.appendChild(stop);
+    });
+    defs.appendChild(gradient);
+
+    const position = { x: bounds.x - gradientWidth / 2 };
+    const endX = bounds.x + bounds.width - gradientWidth / 2;
+    const updateGradient = () => {
+      gradient.setAttribute("x1", position.x);
+      gradient.setAttribute("x2", position.x + gradientWidth);
+    };
+    updateGradient();
+
+    const overlay = document.createElementNS(namespace, "g");
+    overlay.setAttribute("opacity", "0");
+    overlay.style.filter = "drop-shadow(0 0 7px rgba(175, 245, 235, 0.75))";
+    name.querySelectorAll(".letter").forEach((letter) => {
+      const highlight = letter.cloneNode();
+      highlight.removeAttribute("class");
+      highlight.setAttribute("fill", `url(#${gradient.id})`);
+      highlight.setAttribute("stroke", "none");
+      overlay.appendChild(highlight);
+    });
+    name.appendChild(overlay);
+  }
+
+  window.startLogoIntro = startLogoIntro;
+})();
+
 // Aguarda o HTML estar pronto antes de localizar elementos e registrar interações.
 document.addEventListener("DOMContentLoaded", () => {
   // Detecta suporte a animações, preferência por movimento reduzido e ponteiro preciso.
@@ -1222,4 +1325,199 @@ document.addEventListener("DOMContentLoaded", () => {
       document.fonts.ready.then(measureRail);
     }
   }
+});
+
+// =========================================================
+// CAMADA TECNOLÓGICA — independente do código acima e do GSAP.
+// Todos os elementos criados aqui são decorativos (aria-hidden).
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Cantoneiras de enquadramento nas fotos.
+  document.querySelectorAll(".hero-photo, .about-image").forEach((photo) => {
+    const frame = document.createElement("span");
+    frame.className = "tech-frame";
+    frame.setAttribute("aria-hidden", "true");
+    photo.appendChild(frame);
+  });
+
+  // Borda luminosa que acompanha o cursor (os cartões de serviço já fazem isso acima).
+  if (canHover) {
+    document.querySelectorAll(".proof-card, .contact-choice").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+        card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+      });
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    // Marca no menu a seção que está no meio da tela.
+    const links = new Map();
+    document.querySelectorAll('.nav a[href^="#"]').forEach((link) => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (section) links.set(section, link);
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = links.get(entry.target);
+        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    links.forEach((link, section) => spy.observe(section));
+
+    // Recolhe o WhatsApp flutuante quando o contato ou o rodapé estão visíveis.
+    const floatButton = document.querySelector(".whatsapp-float");
+    const endAreas = document.querySelectorAll("#contato, .footer-wrap-dark");
+    if (floatButton && endAreas.length) {
+      const visible = new Set();
+      const tuck = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        floatButton.classList.toggle("is-tucked", visible.size > 0);
+      }, { rootMargin: "0px 0px -25% 0px" });
+      endAreas.forEach((area) => tuck.observe(area));
+    }
+  }
+
+  // Rede de conexões do hero: pontos (pessoas) ligados entre si e ao cursor.
+  const stage = document.querySelector(".hero-stage");
+  const canvas = document.createElement("canvas");
+  const context = stage && canvas.getContext("2d");
+  if (!context) return;
+
+  canvas.className = "tech-network";
+  canvas.setAttribute("aria-hidden", "true");
+  stage.prepend(canvas);
+
+  const LINK_DISTANCE = 150;
+  const POINTER_DISTANCE = 210;
+  const pointer = { x: -9999, y: -9999 };
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+  let frame = 0;
+  let lastTime = 0;
+  let onScreen = true;
+
+  const line = (a, b, alpha) => {
+    context.strokeStyle = `rgba(143, 230, 223, ${alpha})`;
+    context.beginPath();
+    context.moveTo(a.x, a.y);
+    context.lineTo(b.x, b.y);
+    context.stroke();
+  };
+
+  const draw = (time) => {
+    context.clearRect(0, 0, width, height);
+    context.lineWidth = 1;
+
+    nodes.forEach((node, i) => {
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const other = nodes[j];
+        const distance = Math.hypot(node.x - other.x, node.y - other.y);
+        if (distance >= LINK_DISTANCE) continue;
+        line(node, other, (1 - distance / LINK_DISTANCE) * .34);
+
+        // Um sinal percorre parte das conexões.
+        if (!reducedMotion && (i + j) % 6 === 0) {
+          const progress = (time / 2600 + i * .17) % 1;
+          context.fillStyle = `rgba(210, 255, 250, ${(1 - distance / LINK_DISTANCE) * .9})`;
+          context.beginPath();
+          context.arc(node.x + (other.x - node.x) * progress, node.y + (other.y - node.y) * progress, 1.5, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+
+      const toPointer = Math.hypot(node.x - pointer.x, node.y - pointer.y);
+      if (toPointer < POINTER_DISTANCE) line(node, pointer, (1 - toPointer / POINTER_DISTANCE) * .55);
+
+      context.fillStyle = "rgba(143, 230, 223, .75)";
+      context.beginPath();
+      context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+      context.fill();
+    });
+  };
+
+  const tick = (time) => {
+    const delta = Math.min(time - lastTime, 50) / 16.7;
+    lastTime = time;
+    nodes.forEach((node) => {
+      node.x += node.vx * delta;
+      node.y += node.vy * delta;
+      if (node.x < 0 || node.x > width) node.vx = Math.abs(node.vx) * (node.x < 0 ? 1 : -1);
+      if (node.y < 0 || node.y > height) node.vy = Math.abs(node.vy) * (node.y < 0 ? 1 : -1);
+    });
+    draw(time);
+    frame = window.requestAnimationFrame(tick);
+  };
+
+  // Só anima com o hero visível e a aba ativa, para poupar bateria.
+  const updateLoop = () => {
+    window.cancelAnimationFrame(frame);
+    if (reducedMotion || !onScreen || document.hidden) return;
+    lastTime = window.performance.now();
+    frame = window.requestAnimationFrame(tick);
+  };
+
+  const resize = () => {
+    const nextWidth = stage.clientWidth;
+    const nextHeight = stage.clientHeight;
+    if (nextWidth === width && nextHeight === height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const count = Math.max(18, Math.min(72, Math.round(nextWidth * nextHeight / 19000)));
+
+    if (nodes.length !== count) {
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * nextWidth,
+        y: Math.random() * nextHeight,
+        vx: (Math.random() - .5) * .36,
+        vy: (Math.random() - .5) * .36,
+        radius: Math.random() < .14 ? 3.2 : 1.6
+      }));
+    } else {
+      nodes.forEach((node) => {
+        node.x *= nextWidth / width;
+        node.y *= nextHeight / height;
+      });
+    }
+
+    width = nextWidth;
+    height = nextHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw(0);
+  };
+
+  if (canHover && !reducedMotion) {
+    stage.addEventListener("pointermove", (event) => {
+      const bounds = stage.getBoundingClientRect();
+      pointer.x = event.clientX - bounds.left;
+      pointer.y = event.clientY - bounds.top;
+    }, { passive: true });
+    stage.addEventListener("pointerleave", () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+  }
+
+  resize();
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
+  else window.addEventListener("resize", resize, { passive: true });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      updateLoop();
+    }).observe(stage);
+  }
+  document.addEventListener("visibilitychange", updateLoop);
+  updateLoop();
 });
