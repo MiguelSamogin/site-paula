@@ -1,101 +1,240 @@
-// Animação da marca usada na abertura do site.
+// Abertura do site: pontos dispersos se conectam, desenham as águias da marca
+// e, ao final, a tela se abre enquanto o símbolo voa até o cabeçalho.
 (() => {
-  function startLogoIntro({ onComplete }) {
+  const SIGNAL = "#8fe6df";
+  const CREAM = "#fdfdf8";
+  // Ritmo da abertura: 1 é o original; valores menores deixam mais lento.
+  const SPEED = .8;
+
+  function startLogoIntro({ onReveal, onComplete }) {
     const $ = (id) => document.getElementById(id);
     const gsap = window.gsap;
     const intro = $("intro");
-    const logo = $("introLogo");
     const svg = $("logoSvg");
-    const mountain = svg.querySelectorAll(".eagle");
+    const birds = Array.from(svg.querySelectorAll(".eagle"));
+    const pieces = Array.from(svg.querySelectorAll(".piece"));
     const name = $("introName");
-    const introBrand = $("introBrand");
-    const tagline = introBrand.querySelector(".intro__tagline");
-    const taglineText = introBrand.querySelector(".intro__tagline-text");
-    const cursor = introBrand.querySelector(".intro__cursor");
+    const letters = Array.from(name.querySelectorAll(".letter"));
+    const brand = $("introBrand");
+    const tagline = brand.querySelector(".intro__tagline");
     const skipButton = $("skipIntro");
-    const nameBounds = name.getBBox();
-    const nameCenterX = nameBounds.x + nameBounds.width / 2;
-    const nameCenterY = nameBounds.y + nameBounds.height / 2;
+    const headerSymbol = document.querySelector(".header .brand-symbol-crop");
 
-    createNameShine(svg, name, nameBounds);
-    gsap.set(name, { svgOrigin: `${nameCenterX} ${nameCenterY}`, autoAlpha: 0 });
-    gsap.set(introBrand, { autoAlpha: 0 });
-    gsap.set(skipButton, { autoAlpha: 0 });
-    taglineText.textContent = "";
-    gsap.set(cursor, { autoAlpha: 0 });
+    const phrases = fillTagline(tagline);
+    const shutters = createShutters(intro);
+    const network = createNetwork(svg, birds);
+    const shine = createShine(svg, pieces, letters);
+    maskName(svg, name);
 
-    const fullTagline = tagline.getAttribute("aria-label") || "Líderes preparados. Equipes que resolvem.";
-    const typeTagline = () => {
-      const typing = gsap.timeline();
-      typing.set(cursor, { autoAlpha: 1 });
-      Array.from(fullTagline).forEach((character, index) => {
-        typing.call(() => { taglineText.textContent += character; }, null, index * .052);
-      });
-      return typing.to(cursor, { autoAlpha: 0, duration: .24 }, "+=.18");
+    pieces.forEach((piece) => {
+      const length = piece.getTotalLength();
+      gsap.set(piece, { strokeDasharray: length, strokeDashoffset: length });
+    });
+    gsap.set(pieces, { fillOpacity: 0, stroke: SIGNAL, strokeWidth: 3 });
+    gsap.set(letters, { y: 190 });
+    gsap.set(phrases, { y: 14, autoAlpha: 0 });
+    gsap.set(tagline, { "--rule": 0 });
+    gsap.set(brand, { autoAlpha: 1 });
+    gsap.set($("introLogo"), { visibility: "visible" });
+    intro.style.background = "none";
+
+    // Distância entre as águias da abertura e o símbolo do cabeçalho.
+    const flight = () => {
+      const boxes = birds.map((bird) => bird.getBoundingClientRect());
+      const left = Math.min(...boxes.map((box) => box.left));
+      const right = Math.max(...boxes.map((box) => box.right));
+      const top = Math.min(...boxes.map((box) => box.top));
+      const bottom = Math.max(...boxes.map((box) => box.bottom));
+      const base = svg.getBoundingClientRect();
+      const target = headerSymbol.getBoundingClientRect();
+      return {
+        origin: `${(left + right) / 2 - base.left}px ${(top + bottom) / 2 - base.top}px`,
+        x: target.left + target.width / 2 - (left + right) / 2,
+        y: target.top + target.height / 2 - (top + bottom) / 2,
+        scale: Math.min(target.width / (right - left), target.height / (bottom - top))
+      };
     };
 
     const timeline = gsap.timeline({ onComplete });
     timeline
-      .set(logo, { visibility: "visible" })
-      .from(logo, { y: -window.innerHeight, duration: .72, ease: "expo.out" })
-      .to(skipButton, { autoAlpha: 1, duration: .3 }, "<.35")
-      .addLabel("mountainSweep", "+=.08")
-      .to(mountain, { y: 640, autoAlpha: 0, duration: .78, ease: "power2.in" }, "mountainSweep")
-      .fromTo(introBrand, { y: 26, scale: .96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .72, ease: "power3.out" }, "mountainSweep+=.34")
-      .add(typeTagline(), "mountainSweep+=.9")
-      .addLabel("lift", "+=.38")
-      .to([logo, introBrand], { y: -window.innerHeight * .34, autoAlpha: 0, duration: .62, ease: "power3.in" }, "lift")
-      .to(skipButton, { autoAlpha: 0, duration: .2 }, "lift")
-      .addLabel("reveal", ">")
-      .to(intro, { yPercent: -100, duration: .62, ease: "power2.in" }, "reveal");
+      .to(skipButton, { autoAlpha: 1, duration: .4 }, .3)
 
-    skipButton.addEventListener("click", () => timeline.progress(1), { once: true });
-  }
+      // 1. Os pontos surgem espalhados e se aproximam.
+      .to(network.group, { autoAlpha: 1, duration: .4 }, 0)
+      .to(network.points, {
+        x: (index, point) => point.endX,
+        y: (index, point) => point.endY,
+        duration: 1.25,
+        ease: "expo.inOut",
+        stagger: { amount: .22, from: "random" },
+        onUpdate: network.render
+      }, .05)
 
-  function createNameShine(svg, name, bounds) {
-    const namespace = svg.namespaceURI;
-    let defs = svg.querySelector("defs");
-    if (!defs) {
-      defs = document.createElementNS(namespace, "defs");
-      svg.insertBefore(defs, svg.firstChild);
+      // 2. As conexões viram o contorno e o contorno ganha corpo.
+      .to(pieces, { strokeDashoffset: 0, duration: .95, ease: "power2.inOut", stagger: .035 }, 1)
+      .to(network.group, { autoAlpha: 0, duration: .5 }, 1.45)
+      .to(pieces, { fillOpacity: 1, stroke: CREAM, strokeWidth: 1.6, duration: .55, ease: "power2.out", stagger: .035 }, 1.7)
+
+      // 3. O nome sobe por trás da linha de base e a frase se apresenta.
+      .to(letters, { y: 0, duration: .8, ease: "expo.out", stagger: .028 }, 1.8)
+      .to(tagline, { "--rule": 1, duration: .8, ease: "expo.inOut" }, 2.15)
+      .to(phrases, { y: 0, autoAlpha: 1, duration: .6, ease: "power3.out", stagger: .22 }, 2.5)
+      .fromTo(shine, { attr: { x: -500 } }, { attr: { x: 1900 }, duration: 1.1, ease: "power2.inOut" }, 2.55)
+
+      // 4. A tela se abre ao meio e o símbolo assume seu lugar no cabeçalho.
+      .addLabel("open", 3.95)
+      .to([name, brand, skipButton], { autoAlpha: 0, duration: .3, ease: "power2.in" }, "open")
+      .to(shutters.edges, { scaleX: 1, duration: .4, ease: "expo.inOut" }, "open")
+      .call(onReveal, null, "open+=.32")
+      .to(shutters.top, { yPercent: -101, duration: .95, ease: "expo.inOut" }, "open+=.32")
+      .to(shutters.bottom, { yPercent: 101, duration: .95, ease: "expo.inOut" }, "open+=.32");
+
+    if (headerSymbol) {
+      let path;
+      timeline
+        .to(svg, {
+          x: () => {
+            path = flight();
+            svg.style.transformOrigin = path.origin;
+            return path.x;
+          },
+          y: () => path.y,
+          scale: () => path.scale,
+          duration: .95,
+          ease: "expo.inOut"
+        }, "open+=.32")
+        .to(svg, { autoAlpha: 0, duration: .25 }, "open+=1.2");
+    } else {
+      timeline.to(svg, { autoAlpha: 0, duration: .3 }, "open");
     }
 
-    const gradient = document.createElementNS(namespace, "linearGradient");
-    gradient.id = "introNameShineGradient";
-    gradient.setAttribute("gradientUnits", "userSpaceOnUse");
-    const gradientWidth = bounds.width * 1.6;
-    const gradientHeight = gradientWidth * Math.tan((18 * Math.PI) / 180);
-    const gradientCenterY = bounds.y + bounds.height / 2;
-    gradient.setAttribute("y1", gradientCenterY - gradientHeight / 2);
-    gradient.setAttribute("y2", gradientCenterY + gradientHeight / 2);
-    [["0%", 0], ["40%", 0], ["45%", .12], ["48%", .55], ["50%", 1], ["52%", .55], ["55%", .12], ["60%", 0], ["100%", 0]].forEach(([offset, opacity]) => {
-      const stop = document.createElementNS(namespace, "stop");
-      stop.setAttribute("offset", offset);
-      stop.setAttribute("stop-color", "#aff5eb");
-      stop.setAttribute("stop-opacity", opacity);
-      gradient.appendChild(stop);
-    });
-    defs.appendChild(gradient);
+    timeline.timeScale(SPEED);
 
-    const position = { x: bounds.x - gradientWidth / 2 };
-    const endX = bounds.x + bounds.width - gradientWidth / 2;
-    const updateGradient = () => {
-      gradient.setAttribute("x1", position.x);
-      gradient.setAttribute("x2", position.x + gradientWidth);
+    // Pular leva direto à abertura da tela, sem corte seco.
+    const skip = () => {
+      document.removeEventListener("keydown", skipWithEscape);
+      if (timeline.time() < timeline.labels.open) timeline.seek("open");
     };
-    updateGradient();
+    const skipWithEscape = (event) => {
+      if (event.key === "Escape") skip();
+    };
+    skipButton.addEventListener("click", skip, { once: true });
+    document.addEventListener("keydown", skipWithEscape);
+  }
 
-    const overlay = document.createElementNS(namespace, "g");
-    overlay.setAttribute("opacity", "0");
-    overlay.style.filter = "drop-shadow(0 0 7px rgba(175, 245, 235, 0.75))";
-    name.querySelectorAll(".letter").forEach((letter) => {
-      const highlight = letter.cloneNode();
-      highlight.removeAttribute("class");
-      highlight.setAttribute("fill", `url(#${gradient.id})`);
-      highlight.setAttribute("stroke", "none");
-      overlay.appendChild(highlight);
+  function svgElement(tag, attributes = {}) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+    return element;
+  }
+
+  // Separa a frase do HTML em suas duas sentenças, sem alterar o texto.
+  function fillTagline(tagline) {
+    const target = tagline.querySelector(".intro__tagline-text");
+    const sentences = tagline.getAttribute("aria-label").match(/[^.]+\.?/g) || [];
+    target.textContent = "";
+    return sentences.map((sentence) => {
+      const span = document.createElement("span");
+      span.textContent = sentence.trim();
+      target.append(span, " ");
+      return span;
     });
-    name.appendChild(overlay);
+  }
+
+  function createShutters(intro) {
+    const [top, bottom] = ["top", "bottom"].map((side) => {
+      const shutter = document.createElement("div");
+      shutter.className = `intro__shutter intro__shutter--${side}`;
+      shutter.setAttribute("aria-hidden", "true");
+      shutter.appendChild(document.createElement("i"));
+      intro.prepend(shutter);
+      return shutter;
+    });
+    return { top, bottom, edges: [top.firstChild, bottom.firstChild] };
+  }
+
+  // Pontos que partem de posições dispersas e terminam sobre o contorno das águias.
+  function createNetwork(svg, birds) {
+    const group = svgElement("g", { opacity: 0, "aria-hidden": "true" });
+    const points = [];
+    const links = [];
+
+    birds.forEach((bird) => {
+      const flock = [];
+      bird.querySelectorAll(".piece").forEach((piece) => {
+        const length = piece.getTotalLength();
+        for (let step = 0; step < 4; step += 1) {
+          const end = piece.getPointAtLength(length * step / 4);
+          const angle = Math.random() * Math.PI * 2;
+          const reach = .55 + Math.random() * .6;
+          flock.push({
+            x: 1000 + Math.cos(angle) * 1050 * reach,
+            y: 940 + Math.sin(angle) * 620 * reach,
+            endX: end.x,
+            endY: end.y,
+            dot: svgElement("circle", { r: Math.random() < .2 ? 8 : 4.5, fill: SIGNAL })
+          });
+        }
+      });
+      flock.forEach((point, index) => {
+        [1, 5].forEach((offset) => {
+          const other = flock[index + offset];
+          if (other) links.push({ a: point, b: other, line: svgElement("line", { stroke: SIGNAL, "stroke-width": 1.5 }) });
+        });
+      });
+      points.push(...flock);
+    });
+
+    const render = () => {
+      points.forEach(({ x, y, dot }) => {
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+      });
+      links.forEach(({ a, b, line }) => {
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        line.setAttribute("x1", a.x);
+        line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x);
+        line.setAttribute("y2", b.y);
+        line.setAttribute("stroke-opacity", Math.max(.05, .6 - distance / 1100));
+      });
+    };
+
+    group.append(...links.map(({ line }) => line), ...points.map(({ dot }) => dot));
+    svg.appendChild(group);
+    render();
+    return { group, points, render };
+  }
+
+  // Janela fixa atrás da qual as letras sobem.
+  function maskName(svg, name) {
+    const bounds = name.getBBox();
+    const clip = svgElement("clipPath", { id: "introNameClip" });
+    clip.appendChild(svgElement("rect", {
+      x: bounds.x - 20,
+      y: bounds.y - 12,
+      width: bounds.width + 40,
+      height: bounds.height + 20
+    }));
+    svg.appendChild(clip);
+    name.setAttribute("clip-path", "url(#introNameClip)");
+  }
+
+  // Faixa de luz recortada pelo próprio desenho da marca.
+  function createShine(svg, pieces, letters) {
+    const gradient = svgElement("linearGradient", { id: "introShine", gradientTransform: "rotate(14)" });
+    [[0, 0], [.5, .95], [1, 0]].forEach(([offset, opacity]) => {
+      gradient.appendChild(svgElement("stop", { offset, "stop-color": "#4fc9c0", "stop-opacity": opacity }));
+    });
+    const clip = svgElement("clipPath", { id: "introLogoClip" });
+    [...pieces, ...letters].forEach((shape) => {
+      clip.appendChild(svgElement("path", { d: shape.getAttribute("d") }));
+    });
+    const group = svgElement("g", { "clip-path": "url(#introLogoClip)", "aria-hidden": "true" });
+    const band = svgElement("rect", { x: -500, y: 560, width: 420, height: 840, fill: "url(#introShine)" });
+    group.appendChild(band);
+    svg.append(gradient, clip, group);
+    return band;
   }
 
   window.startLogoIntro = startLogoIntro;
@@ -135,16 +274,27 @@ document.addEventListener("DOMContentLoaded", () => {
       autoAlpha: 0
     });
 
-    window.startLogoIntro({
-      onComplete: () => {
-        intro.remove();
-        document.body.classList.remove("is-intro");
-        document.documentElement.classList.remove("intro-pending");
-        introFinished = true;
-        startPageAnimationsOnce();
-        startAutoplayAfterIntro.forEach((startAutoplay) => startAutoplay());
-      }
-    });
+    // Libera o site assim que a tela começa a se abrir.
+    const revealPage = () => {
+      if (introFinished) return;
+      document.body.classList.remove("is-intro");
+      document.documentElement.classList.remove("intro-pending");
+      introFinished = true;
+      startPageAnimationsOnce();
+      startAutoplayAfterIntro.forEach((startAutoplay) => startAutoplay());
+    };
+    const finishIntro = () => {
+      revealPage();
+      intro.remove();
+    };
+
+    try {
+      window.startLogoIntro({ onReveal: revealPage, onComplete: finishIntro });
+    } catch (error) {
+      // Uma falha na abertura nunca pode deixar o site bloqueado.
+      console.error(error);
+      window.setTimeout(finishIntro, 0);
+    }
   } else {
     if (intro) intro.remove();
     document.body.classList.remove("is-intro");
@@ -972,7 +1122,16 @@ document.addEventListener("DOMContentLoaded", () => {
       clearProps: "transform,opacity,visibility"
     });
 
-    gsap.fromTo(".header .brand, .header .menu-toggle, .header .nav > *", { y: -10, autoAlpha: 0 }, {
+    // A marca do cabeçalho aparece quando o símbolo da abertura chega até ela.
+    gsap.fromTo(".header .brand", { autoAlpha: 0 }, {
+      autoAlpha: 1,
+      duration: .35,
+      delay: hasAnimatedIntro ? .98 : 0,
+      ease: "power2.out",
+      clearProps: "opacity,visibility"
+    });
+
+    gsap.fromTo(".header .menu-toggle, .header .nav > *", { y: -10, autoAlpha: 0 }, {
       y: 0,
       autoAlpha: 1,
       duration: .5,

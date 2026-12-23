@@ -223,9 +223,6 @@ button {
 }
 
 .intro__name {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .2em;
   color: var(--cream);
   font-family: var(--font-display);
   font-size: clamp(58px, 9vw, 118px);
@@ -233,22 +230,6 @@ button {
   line-height: .92;
   letter-spacing: -.055em;
   text-shadow: 0 12px 50px rgba(0, 0, 0, .18);
-}
-
-/* Na abertura em telas pequenas, mantém o nome em duas linhas inteiras. */
-@media (max-width: 680px) {
-  .intro__name {
-    flex-direction: column;
-    align-items: center;
-    gap: .06em;
-    line-height: .86;
-  }
-}
-
-/* Compensa a aproximação natural da fonte entre E e T em “PETROLI”. */
-.intro__e {
-  display: inline-block;
-  margin-right: .022em;
 }
 
 .intro__tagline {
@@ -6896,12 +6877,6 @@ main > section {
   object-position: center;
 }
 
-/* A primeira foto preenche integralmente a moldura da seção. */
-.about-image .about-slide[data-story-image-slide="0"] img {
-  object-fit: cover;
-  object-position: 48% center;
-}
-
 .about-slide figcaption {
   position: absolute;
   z-index: 2;
@@ -6919,8 +6894,8 @@ main > section {
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(5, 16, 17, .16) 76%, rgba(5, 16, 17, .54));
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(5, 16, 17, .72));
   pointer-events: none;
 }
 
@@ -8951,11 +8926,9 @@ main > section {
 .hero-stage {
   background:
     var(--grid-dark),
-    radial-gradient(ellipse 58% 56% at 76% 26%, rgba(22, 100, 112, .22), transparent 65%),
-    radial-gradient(ellipse 45% 50% at 14% 88%, rgba(12, 54, 59, .18), transparent 70%),
-    linear-gradient(180deg, #060b0c 0%, #090f10 100%);
+    radial-gradient(ellipse 60% 60% at 78% 30%, rgba(31, 122, 140, .3), transparent 65%),
+    linear-gradient(180deg, #0c1415 0%, #0b1112 100%);
   border-bottom: 0;
-  isolation: isolate;
 }
 
 .tech-network {
@@ -8967,134 +8940,6 @@ main > section {
   pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .22) 0%, rgba(0, 0, 0, .4) 42%, #000 68%);
   mask-image: linear-gradient(90deg, rgba(0, 0, 0, .22) 0%, rgba(0, 0, 0, .4) 42%, #000 68%);
-}
-
-/* Camadas de interface abstrata: dão profundidade tecnológica sem competir com o texto. */
-.hero-tech-atmosphere {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-tech-atmosphere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(143, 230, 223, .04) 1px, transparent 1px) 0 0 / 96px 96px,
-    linear-gradient(rgba(143, 230, 223, .035) 1px, transparent 1px) 0 0 / 96px 96px;
-  opacity: .48;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .2) 32%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .2) 32%, #000 100%);
-}
-
-.tech-aura {
-  position: absolute;
-  width: min(42vw, 620px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(34px);
-  opacity: .36;
-  mix-blend-mode: screen;
-  animation: techAuraFloat 16s ease-in-out infinite alternate;
-}
-
-.tech-aura--teal {
-  top: -22%;
-  right: 10%;
-  background: radial-gradient(circle, rgba(36, 204, 190, .42), transparent 68%);
-}
-
-.tech-aura--violet {
-  right: -16%;
-  bottom: -34%;
-  width: min(38vw, 540px);
-  background: radial-gradient(circle, rgba(118, 89, 210, .38), transparent 69%);
-  animation-delay: -7s;
-  animation-duration: 20s;
-}
-
-.tech-aura--amber {
-  top: 39%;
-  left: 28%;
-  width: min(24vw, 340px);
-  background: radial-gradient(circle, rgba(234, 158, 71, .27), transparent 70%);
-  animation-delay: -11s;
-  animation-duration: 18s;
-}
-
-.tech-halo {
-  position: absolute;
-  width: min(52vw, 720px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(143, 230, 223, .16);
-  border-radius: 50%;
-  box-shadow: inset 0 0 70px rgba(31, 122, 140, .06), 0 0 70px rgba(31, 122, 140, .05);
-}
-
-.tech-halo::after {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border: 1px dashed rgba(143, 230, 223, .12);
-  border-radius: inherit;
-}
-
-.tech-halo--one {
-  top: -29%;
-  right: -13%;
-  animation: techHaloTurn 42s linear infinite;
-}
-
-.tech-halo--two {
-  width: min(32vw, 430px);
-  bottom: -24%;
-  right: 22%;
-  opacity: .56;
-  animation: techHaloTurn 31s linear infinite reverse;
-}
-
-.tech-scan {
-  position: absolute;
-  top: -24%;
-  right: 4%;
-  width: 48%;
-  height: 34%;
-  background: linear-gradient(180deg, transparent, rgba(143, 230, 223, .08), transparent);
-  transform: rotate(-23deg);
-  filter: blur(4px);
-  animation: techScan 9s ease-in-out infinite;
-}
-
-.tech-pulse {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #b6f4eb;
-  box-shadow: 0 0 0 5px rgba(143, 230, 223, .08), 0 0 21px rgba(143, 230, 223, .8);
-  animation: techPulse 3.8s ease-in-out infinite;
-}
-
-.tech-pulse--one { top: 24%; right: 14%; }
-.tech-pulse--two { top: 66%; right: 38%; animation-delay: -1.25s; }
-.tech-pulse--three { top: 79%; right: 7%; animation-delay: -2.35s; }
-
-@keyframes techHaloTurn { to { transform: rotate(360deg); } }
-@keyframes techAuraFloat {
-  0% { transform: translate3d(-5%, -4%, 0) scale(.86); }
-  50% { transform: translate3d(8%, 11%, 0) scale(1.08); }
-  100% { transform: translate3d(-2%, 18%, 0) scale(.92); }
-}
-@keyframes techScan {
-  0%, 100% { transform: translateY(-18%) rotate(-23deg); opacity: .12; }
-  50% { transform: translateY(270%) rotate(-23deg); opacity: .72; }
-}
-@keyframes techPulse {
-  0%, 100% { transform: scale(.72); opacity: .35; }
-  50% { transform: scale(1.18); opacity: 1; }
 }
 
 .hero-stage .hero-title em {
@@ -9280,13 +9125,6 @@ main > .proof-section.section-wrap {
   box-shadow: 0 0 26px rgba(143, 230, 223, .35);
 }
 
-/* Mantém as duas linhas da grade de serviços com a mesma altura no desktop. */
-@media (min-width: 901px) {
-  .services .service-list {
-    grid-auto-rows: 320px;
-  }
-}
-
 /* Indicadores dos resultados; o primeiro representa "3 de 4". */
 .proof-index { margin-bottom: 26px; }
 
@@ -9421,3 +9259,82 @@ main > .proof-section.section-wrap {
   *::before,
   *::after { animation-iteration-count: 1 !important; }
 }
+
+/* ---------- Abertura: conexões que formam a marca ---------- */
+html.intro-pending body,
+.page-intro { background: #0b1112; }
+
+.intro__shutter {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  left: 0;
+  height: 50.1%;
+  background:
+    linear-gradient(rgba(143, 230, 223, .035) 1px, transparent 1px) 50% var(--edge) / 56px 56px,
+    linear-gradient(90deg, rgba(143, 230, 223, .035) 1px, transparent 1px) 50% 0 / 56px 56px,
+    radial-gradient(ellipse 60% 95% at 50% var(--edge), #16343a, transparent 100%),
+    #0b1112;
+}
+
+.intro__shutter--top { --edge: 100%; top: 0; }
+.intro__shutter--bottom { --edge: 0%; bottom: 0; }
+
+.intro__shutter i {
+  position: absolute;
+  top: var(--edge);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--signal) 30%, var(--signal) 70%, transparent);
+  box-shadow: 0 0 18px rgba(143, 230, 223, .7);
+  transform: scaleX(0);
+}
+
+.intro__shutter--top i { margin-top: -1px; }
+
+.intro__logo { flex-direction: column; gap: clamp(20px, 3.4vh, 34px); }
+.intro__svg { width: min(84vw, 760px); will-change: transform; }
+.intro__svg #introName { will-change: auto; }
+
+.intro__brand { position: static; width: min(84vw, 760px); }
+/* O nome já aparece no desenho da marca. */
+.intro__name,
+.intro__cursor { display: none; }
+
+.intro__tagline {
+  --rule: 0;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding-top: clamp(18px, 2.8vh, 26px);
+  border: 0;
+  color: #d5e6e3;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.intro__tagline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(143, 230, 223, .7), transparent);
+  transform: scaleX(var(--rule));
+}
+
+.intro__tagline-text span { display: inline-block; }
+
+.intro__skip {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-color: rgba(143, 230, 223, .3);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.intro__skip:hover { border-color: var(--signal); color: var(--signal); }
